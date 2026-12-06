@@ -5,7 +5,7 @@ A complete, responsive **4-page gym website** built with semantic **HTML5**, **C
 ![StageFitness gym hero](images/hero.jpg)
 
 - **Author:** Josephine Wanjiru (`COM/B/10267/26`)
-- **Live Demo (GitHub Pages):** `https://YOUR-USERNAME.github.io/REPO-NAME/` *(replace with your GitHub username and repository name after enabling Pages)*
+- **Live Demo (GitHub Pages):** https://muhosh281.github.io/josephine_file/
 
 ---
 
@@ -34,7 +34,8 @@ A complete, responsive **4-page gym website** built with semantic **HTML5**, **C
 ├── answers.txt          # 13 lab review answers
 ├── css/style.css        # Shared external stylesheet (with STEP banners)
 ├── js/main.js           # Shared external script (with STEP banners)
-└── images/              # 7 optimized Unsplash/Pexels gym photos
+├── images/              # 7 optimized Unsplash/Pexels gym photos
+└── .github/workflows/   # Deploys the site to GitHub Pages on pushes to main
 ```
 
 ## Run Locally
@@ -43,10 +44,9 @@ A complete, responsive **4-page gym website** built with semantic **HTML5**, **C
 3. Right-click `index.html` → **Open with Live Server** (or double-click `index.html` in File Explorer). No build step or internet connection is required.
 
 ## Deploy on GitHub Pages
-1. Repository **Settings → Pages**.
-2. Under **Build and deployment → Source**, choose **Deploy from a branch**.
-3. Under **Branch**, select **`main`** and **`/ (root)`**, then click **Save**.
-4. Wait 1–2 minutes and refresh — your site will be live at `https://YOUR-USERNAME.github.io/REPO-NAME/`.
+1. In repository **Settings → Pages**, select **GitHub Actions** as the source if it is not already selected.
+2. Push changes to `main` (or manually run **Deploy static content to Pages** from the **Actions** tab).
+3. Check the workflow run in **Actions**. When it succeeds, the site is live at https://muhosh281.github.io/josephine_file/.
 
 ---
 *StageFitness is a fictional student gym created for the CSC 114 lab. Photos are from Unsplash and Pexels (free to use under their respective licenses).*
