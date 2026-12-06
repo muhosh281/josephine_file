@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StageFitness —  (Josephine Wanjiru)</gym website>
+<style>
+  :root { --orange:#ff5a1f; --orange-dark:#c2410c; --dark:#1b1e23; --bg:#f5f6f8; --border:#e2e8f0; --green:#15803d; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",Arial,sans-serif; background:var(--bg); color:#1f2937; line-height:1.55; }
+  header { background:var(--dark); color:#fff; padding:1.4rem 1.6rem; border-bottom:5px solid var(--orange); }
+  header h1 { margin:0 0 .3rem; font-size:1.5rem; }
+  header h1 span { color:var(--orange); }
+  header p { margin:.15rem 0; color:#cbd5e1; font-size:.95rem; }
+  header code { background:#334155; color:#fff; }
+  .layout { max-width:1200px; margin:1.2rem auto; padding:0 1rem; display:flex; gap:1.2rem; align-items:flex-start; }
+  nav.tabs { width:250px; flex-shrink:0; background:#fff; border:1px solid var(--border); border-radius:10px; padding:.6rem; position:sticky; top:1rem; display:flex; flex-direction:column; gap:.3rem; }
+  .tab { text-align:left; padding:.65rem .8rem; border:none; background:transparent; border-radius:6px; font-size:.94rem; font-weight:600; color:#334155; cursor:pointer; font-family:inherit; }
+  .tab:hover { background:#fff7ed; color:var(--orange-dark); }
+  .tab.active { background:var(--orange); color:#fff; }
+  main { flex:1; min-width:0; }
+  .panel { display:none; background:#fff; border:1px solid var(--border); border-radius:10px; padding:1.2rem; margin-bottom:2rem; }
+  .panel.active { display:block; }
+  .file-head { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap; border-bottom:1px solid var(--border); padding-bottom:.8rem; }
+  h2 { margin:0; font-size:1.3rem; color:var(--dark); }
+  .badge { background:#ffedd5; color:var(--orange-dark); font-size:.78rem; padding:.15rem .55rem; border-radius:999px; vertical-align:middle; }
+  .steps { margin:.3rem 0 0; color:#475569; font-size:.9rem; }
+  .actions { display:flex; gap:.5rem; flex-wrap:wrap; }
+  .btn { background:var(--orange); color:#fff; border:none; padding:.6rem 1.1rem; border-radius:8px; font-weight:bold; cursor:pointer; font-family:inherit; font-size:.92rem; }
+  .btn:hover { background:var(--orange-dark); }
+  .btn.secondary { background:#475569; }
+  .btn.copied { background:var(--green); }
+  .howto { background:#eff6ff; border-left:4px solid #3b82f6; padding:.7rem .9rem; margin:1rem 0; font-size:.93rem; border-radius:0 6px 6px 0; }
+  .code-wrap { background:#0f172a; border-radius:8px; overflow:auto; max-height:640px; border:1px solid #1e293b; }
+  pre { margin:0; padding:1rem; font-family:Consolas,"Courier New",monospace; font-size:12.5px; line-height:1.5; color:#e2e8f0; tab-size:2; }
+  .test-box { margin-top:1.1rem; background:#f0fdf4; border:1px solid #bbf7d0; border-left:5px solid #22c55e; border-radius:8px; padding:.9rem 1.1rem; }
+  .test-box h3 { margin:0 0 .5rem; color:#14532d; font-size:1.02rem; }
+  .test-box ul { margin:0; padding-left:1.2rem; font-size:.93rem; }
+  .test-box li { margin:.3rem 0; }
+  .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1rem; }
+  .card { border:1px solid var(--border); border-radius:8px; padding:1rem; background:#fafafa; }
+  .card h3 { margin-top:0; color:var(--orange-dark); }
+  code { font-family:Consolas,monospace; background:#f1f5f9; padding:.08rem .3rem; border-radius:4px; font-size:.9em; }
+  pre code { background:transparent; padding:0; font-size:inherit; }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; margin-top:.6rem; }
+  th, td { border:1px solid var(--border); padding:.45rem .6rem; text-align:left; }
+  th { background:var(--dark); color:#fff; }
+  #toast { position:fixed; bottom:1.2rem; right:1.2rem; background:var(--dark); color:#fff; padding:.7rem 1.2rem; border-radius:8px; opacity:0; transition:opacity .2s; pointer-events:none; border-left:4px solid var(--orange); z-index:99; }
+  @media (max-width:820px) { .layout { flex-direction:column; } nav.tabs { width:100%; position:static; flex-direction:row; flex-wrap:wrap; } .tab { flex:1 1 45%; } }
+  @media print { nav.tabs, .actions, #toast { display:none; } .panel { display:block !important; page-break-before:always; } .code-wrap { max-height:none; overflow:visible; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Stage<span>Fitness</span> — Full Source Code for VS Code</h1>
+  <p><strong>Josephine Wanjiru</strong> · COM/B/10267/26 · CSC 114 Introduction to Web Development</p>
+  <p>Click a file on the left → <strong>Create it in VS Code</strong> → <strong>Copy Full Code</strong> → Paste &amp; Save (<code>Ctrl+S</code>) → Run the browser checks below it. All code works 100% offline.</p>
+</header>
+
+<div class="layout">
+  <nav class="tabs">
+    <button class="tab active" data-target="setup" onclick="showTab('setup', this)">0. Start Here &amp; Images</button><button class="tab" data-target="index-html" onclick="showTab('index-html', this)">1. index.html</button><button class="tab" data-target="css-style-css" onclick="showTab('css-style-css', this)">2. css/style.css</button><button class="tab" data-target="classes-html" onclick="showTab('classes-html', this)">3. classes.html</button><button class="tab" data-target="membership-html" onclick="showTab('membership-html', this)">4. membership.html</button><button class="tab" data-target="js-main-js" onclick="showTab('js-main-js', this)">5. js/main.js</button><button class="tab" data-target="bmi-html" onclick="showTab('bmi-html', this)">6. bmi.html</button><button class="tab" data-target="answers-txt" onclick="showTab('answers-txt', this)">7. answers.txt</button>
+  </nav>
+  <main>
+    <section id="setup" class="panel active">
+      <h2>0. Set Up Your Folder &amp; Open in VS Code</h2>
+      <div class="grid2">
+        <div class="card">
+          <h3>A. One-time VS Code setup</h3>
+          <ol>
+            <li>Create a folder named <code>stagefitness-COM-B-10267-26</code> on your computer.</li>
+            <li>Open VS Code → <strong>File → Open Folder...</strong> → choose that folder.</li>
+            <li>Press <code>Alt + Z</code> to turn on Word Wrap.</li>
+            <li>Press <code>Ctrl + Shift + X</code>, search <strong>Live Server</strong> (by Ritwick Dey), click <strong>Install</strong>. (Optional — you can also double-click <code>index.html</code> in File Explorer.)</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>B. Add the 7 photos (required!)</h3>
+          <p>Code cannot generate the <code>.jpg</code> photos. Extract <code>stagefitness-COM-B-10267-26.zip</code>, then copy the whole <strong><code>images/</code></strong> folder into your project folder (or drag it onto VS Code's Explorer panel) so it sits beside <code>index.html</code>.</p>
+          <p>It must contain: <code>hero.jpg</code>, <code>gym-floor.jpg</code>, <code>hiit.jpg</code>, <code>group-class.jpg</code>, <code>strength.jpg</code>, <code>core.jpg</code>, <code>weights.jpg</code>.</p>
+        </div>
+      </div>
+
+      <h3>Target VS Code Explorer layout</h3>
+      <div class="code-wrap"><pre><code>stagefitness-COM-B-10267-26/
+├── index.html          ← Tab 1 (Home page)
+├── classes.html        ← Tab 3 (Timetable &amp; lists)
+├── membership.html     ← Tab 4 (Fees, FAQ &amp; form)
+├── bmi.html            ← Tab 6 (BMI calculator)
+├── answers.txt         ← Tab 7 (13 review answers)
+├── css/
+│   └── style.css       ← Tab 2 (External CSS)
+├── js/
+│   └── main.js         ← Tab 5 (External JS)
+└── images/             ← Copied from the ZIP (7 .jpg photos)</code></pre></div>
+
+      <h3>VS Code &amp; browser shortcuts while testing</h3>
+      <table>
+        <tr><th>Keys</th><th>Purpose</th></tr>
+        <tr><td><code>Ctrl + S</code></td><td>Save the file (white dot on the VS Code tab disappears), then refresh browser</td></tr>
+        <tr><td><code>Alt + Z</code></td><td>Wrap long lines so nothing is hidden off-screen</td></tr>
+        <tr><td><code>Ctrl + G</code></td><td>Jump to a line number (match any browser error's line number)</td></tr>
+        <tr><td><code>Ctrl + Shift + F</code></td><td>Search across all files — type <code>STEP 15</code> to see every change for Step 15</td></tr>
+        <tr><td><code>F12</code> (browser)</td><td>Open DevTools → <strong>Console</strong> tab (must have no red errors)</td></tr>
+        <tr><td><code>Ctrl + Shift + M</code> (browser)</td><td>Toggle phone view (choose iPhone 12 / 375px) to test the ☰ Menu button</td></tr>
+      </table>
+
+      <div class="test-box" style="margin-top:1rem">
+        <h3>✔ Final site-wide test (Step 35) after pasting all 7 files</h3>
+        <ul>
+          <li>Click every menu item on all 4 pages: the current page is always underlined in orange.</li>
+          <li>Click <em>Join Today</em> (Home → Membership), <em>See the full weekly timetable →</em> (Home → Classes), and <em>Membership</em> in booking step 1 (Classes → Membership).</li>
+          <li>All 7 photos load with no broken-image icons; Back to top ↑ scrolls smoothly to the top on every page.</li>
+          <li>Console (<code>F12</code>) shows zero red errors on all 4 pages.</li>
+          <li>On phone view, nothing is cut off; wide tables scroll sideways inside their box; ☰ Menu opens and closes.</li>
+          <li>Press <code>Tab</code> repeatedly: every link, button and form control is reachable with a visible focus outline.</li>
+          <li>When all checks pass, right-click your <code>stagefitness-COM-B-10267-26</code> folder → <strong>Send to → Compressed (zipped) folder</strong> (Windows) or <strong>Compress</strong> (Mac) and submit.</li>
+        </ul>
+      </div>
+      <p style="margin-top:1rem"><strong>Ready?</strong> Click <strong>1. index.html</strong> on the left to start copying your first file.</p>
+    </section>
+    
+    <section id="index-html" class="panel">
+      <div class="file-head">
+        <div>
+          <h2>index.html <span class="badge">153 lines</span></h2>
+          <p class="steps">Steps 2–9, 15, 26, 30 (Part B Home HTML + external CSS link + inline offer banner + JS hooks)</p>
+        </div>
+        <div class="actions">
+          <button class="btn" onclick="copyCode('index-html')">Copy Full Code</button>
+          <button class="btn secondary" onclick="selectCode('index-html')">Select All Code</button>
+        </div>
+      </div>
+      <div class="howto"><strong>Create in VS Code:</strong> In VS Code Explorer, click the &quot;New File&quot; icon next to the folder name, type index.html and press Enter. Paste the code, then press Ctrl + S.</div>
+      <div class="code-wrap">
+        <pre id="code-index-html"><code>   1  &lt;!DOCTYPE html&gt;
+   2  &lt;html lang=&quot;en&quot;&gt;
+   3  &lt;head&gt;
+   4    &lt;meta charset=&quot;UTF-8&quot;&gt;
+   5    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+   6    &lt;meta name=&quot;description&quot; content=&quot;StageFitness - the student gym at Moi University Main Campus.&quot;&gt;
+   7    &lt;title&gt;StageFitness | Home&lt;/title&gt;
+   8  
+   9    &lt;!-- STEP 9  | EXTERNAL CSS: link the shared stylesheet css/style.css (Part C) --&gt;
+  10    &lt;link rel=&quot;stylesheet&quot; href=&quot;css/style.css&quot;&gt;
+  11  &lt;/head&gt;
+  12  &lt;body&gt;
+  13    &lt;!-- ============================================================
+  14       STEP 3 | HEADER &amp; NAVIGATION MENU (Part B)
+  15       ============================================================ --&gt;
+  16    &lt;header class=&quot;site-header&quot;&gt;
+  17      &lt;div class=&quot;container header-inner&quot;&gt;
+  18        &lt;a href=&quot;index.html&quot; class=&quot;logo&quot;&gt;Stage&lt;span&gt;Fitness&lt;/span&gt;&lt;/a&gt;
+  19  
+  20        &lt;button type=&quot;button&quot; id=&quot;menu-toggle&quot; class=&quot;menu-toggle&quot; aria-expanded=&quot;false&quot;&gt;&amp;#9776; Menu&lt;/button&gt;
+  21  
+  22        &lt;nav class=&quot;main-nav&quot; aria-label=&quot;Main navigation&quot;&gt;
+  23          &lt;ul id=&quot;nav-links&quot; class=&quot;nav-links&quot;&gt;
+  24            &lt;li&gt;&lt;a href=&quot;index.html&quot; class=&quot;active&quot; aria-current=&quot;page&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+  25            &lt;li&gt;&lt;a href=&quot;classes.html&quot;&gt;Classes&lt;/a&gt;&lt;/li&gt;
+  26            &lt;li&gt;&lt;a href=&quot;membership.html&quot;&gt;Membership&lt;/a&gt;&lt;/li&gt;
+  27            &lt;li&gt;&lt;a href=&quot;bmi.html&quot;&gt;BMI Calculator&lt;/a&gt;&lt;/li&gt;
+  28          &lt;/ul&gt;
+  29        &lt;/nav&gt;
+  30      &lt;/div&gt;
+  31    &lt;/header&gt;
+  32  
+  33    &lt;!-- ============================================================
+  34       STEP 4 | OPEN &lt;main&gt; + HERO WELCOME SECTION (Part B)
+  35       ============================================================ --&gt;
+  36    &lt;main&gt;
+  37  
+  38          &lt;section class=&quot;hero&quot;&gt;
+  39        &lt;p id=&quot;greeting&quot; class=&quot;greeting&quot;&gt;Welcome, Comrade!&lt;/p&gt;
+  40        &lt;h1&gt;Train Hard. Study Smart.&lt;/h1&gt;
+  41        &lt;p&gt;The student-friendly gym right here at Moi University Main Campus.&lt;/p&gt;
+  42        &lt;a href=&quot;membership.html&quot; class=&quot;btn&quot;&gt;Join Today&lt;/a&gt;
+  43      &lt;/section&gt;
+  44  
+  45      &lt;!-- STEP 15 | INLINE CSS: one-off semester offer banner (Part C) --&gt;
+  46      &lt;p style=&quot;background-color: #fff3cd; color: #7a5b00; text-align: center; padding: 0.8rem; margin: 0; font-weight: bold;&quot;&gt;
+  47        New semester offer: your first week is FREE if you are a first-year student. Bring your admission letter!
+  48      &lt;/p&gt;
+  49  
+  50      &lt;!-- STEP 5  | &quot;Why train at StageFitness?&quot;: unordered list + figure (Part B) --&gt;
+  51      &lt;section class=&quot;container section&quot;&gt;
+  52        &lt;h2&gt;Why train at StageFitness?&lt;/h2&gt;
+  53        &lt;div class=&quot;two-col&quot;&gt;
+  54          &lt;div&gt;
+  55            &lt;p&gt;StageFitness is a modern, affordable gym built for busy university students and staff.
+  56               Whether you want to lose weight, build muscle or simply beat exam stress, we have a plan for you.&lt;/p&gt;
+  57            &lt;ul class=&quot;tick-list&quot;&gt;
+  58              &lt;li&gt;Only a 5-minute walk from the hostels&lt;/li&gt;
+  59              &lt;li&gt;Student prices from &lt;strong&gt;KSh 100&lt;/strong&gt; a day&lt;/li&gt;
+  60              &lt;li&gt;Qualified trainers, many of them Sports Science students&lt;/li&gt;
+  61              &lt;li&gt;Early-morning and evening sessions that fit around lectures&lt;/li&gt;
+  62              &lt;li&gt;Clean showers and secure lockers&lt;/li&gt;
+  63            &lt;/ul&gt;
+  64          &lt;/div&gt;
+  65          &lt;figure&gt;
+  66            &lt;img src=&quot;images/gym-floor.jpg&quot; alt=&quot;Bright gym floor with exercise bikes and weight machines&quot;&gt;
+  67            &lt;figcaption&gt;Our main training floor&lt;/figcaption&gt;
+  68          &lt;/figure&gt;
+  69        &lt;/div&gt;
+  70      &lt;/section&gt;
+  71  
+  72      &lt;!-- STEP 6  | &quot;Popular classes&quot;: three &lt;article&gt; cards (Part B) --&gt;
+  73      &lt;section class=&quot;container section&quot;&gt;
+  74        &lt;h2&gt;Popular classes&lt;/h2&gt;
+  75        &lt;div class=&quot;card-grid&quot;&gt;
+  76          &lt;article class=&quot;card&quot;&gt;
+  77            &lt;img src=&quot;images/hiit.jpg&quot; alt=&quot;Athlete training with heavy battle ropes&quot;&gt;
+  78            &lt;div class=&quot;card-body&quot;&gt;
+  79              &lt;h3&gt;HIIT&lt;/h3&gt;
+  80              &lt;p&gt;High-Intensity Interval Training: short bursts of hard work followed by short rests. Burns calories fast.&lt;/p&gt;
+  81            &lt;/div&gt;
+  82          &lt;/article&gt;
+  83          &lt;article class=&quot;card&quot;&gt;
+  84            &lt;img src=&quot;images/group-class.jpg&quot; alt=&quot;Group of women doing floor exercises on mats&quot;&gt;
+  85            &lt;div class=&quot;card-body&quot;&gt;
+  86              &lt;h3&gt;Group Fitness&lt;/h3&gt;
+  87              &lt;p&gt;Zumba, aerobics and yoga classes led by friendly instructors. Train with your friends!&lt;/p&gt;
+  88            &lt;/div&gt;
+  89          &lt;/article&gt;
+  90          &lt;article class=&quot;card&quot;&gt;
+  91            &lt;img src=&quot;images/strength.jpg&quot; alt=&quot;Close-up of a person lifting a loaded barbell&quot;&gt;
+  92            &lt;div class=&quot;card-body&quot;&gt;
+  93              &lt;h3&gt;Strength Training&lt;/h3&gt;
+  94              &lt;p&gt;Learn safe lifting technique with free weights and machines. Beginners welcome.&lt;/p&gt;
+  95            &lt;/div&gt;
+  96          &lt;/article&gt;
+  97        &lt;/div&gt;
+  98        &lt;p&gt;&lt;a href=&quot;classes.html&quot;&gt;See the full weekly timetable &amp;rarr;&lt;/a&gt;&lt;/p&gt;
+  99      &lt;/section&gt;
+ 100  
+ 101      &lt;!-- STEP 7  | Testimonials (&lt;article&gt;) + Opening hours (&lt;aside&gt;), then close &lt;/main&gt; (Part B) --&gt;
+ 102      &lt;section class=&quot;container section two-col&quot;&gt;
+ 103        &lt;article&gt;
+ 104          &lt;h2&gt;What our members say&lt;/h2&gt;
+ 105          &lt;blockquote&gt;
+ 106            &lt;p&gt;&quot;I used to get tired walking up to the library. After one semester of HIIT at StageFitness, I jog there!&quot;&lt;/p&gt;
+ 107          &lt;/blockquote&gt;
+ 108          &lt;p class=&quot;quote-author&quot;&gt;- Wanjiru, 2nd year, School of Information Sciences&lt;/p&gt;
+ 109          &lt;blockquote&gt;
+ 110            &lt;p&gt;&quot;The trainers are patient with beginners. The student price fits my HELB budget.&quot;&lt;/p&gt;
+ 111          &lt;/blockquote&gt;
+ 112          &lt;p class=&quot;quote-author&quot;&gt;- Kiprop, 3rd year, School of Engineering&lt;/p&gt;
+ 113        &lt;/article&gt;
+ 114  
+ 115        &lt;aside class=&quot;info-box&quot;&gt;
+ 116          &lt;h2&gt;Opening hours&lt;/h2&gt;
+ 117          &lt;ul class=&quot;hours&quot;&gt;
+ 118            &lt;li&gt;Mon - Fri: &lt;time datetime=&quot;05:30&quot;&gt;5:30 AM&lt;/time&gt; - &lt;time datetime=&quot;21:30&quot;&gt;9:30 PM&lt;/time&gt;&lt;/li&gt;
+ 119            &lt;li&gt;Saturday: &lt;time datetime=&quot;06:00&quot;&gt;6:00 AM&lt;/time&gt; - &lt;time datetime=&quot;18:00&quot;&gt;6:00 PM&lt;/time&gt;&lt;/li&gt;
+ 120            &lt;li&gt;Sunday: &lt;time datetime=&quot;14:00&quot;&gt;2:00 PM&lt;/time&gt; - &lt;time datetime=&quot;18:00&quot;&gt;6:00 PM&lt;/time&gt;&lt;/li&gt;
+ 121          &lt;/ul&gt;
+ 122          &lt;p&gt;Closed on public holidays.&lt;/p&gt;
+ 123        &lt;/aside&gt;
+ 124      &lt;/section&gt;
+ 125  
+ 126    &lt;/main&gt;
+ 127  
+ 128    &lt;!-- ============================================================
+ 129       STEP 8 | FOOTER WITH &lt;address&gt; AND COPYRIGHT YEAR (Part B)
+ 130       ============================================================ --&gt;
+ 131    &lt;footer class=&quot;site-footer&quot;&gt;
+ 132      &lt;div class=&quot;container footer-inner&quot;&gt;
+ 133        &lt;div&gt;
+ 134          &lt;h3&gt;StageFitness&lt;/h3&gt;
+ 135          &lt;address&gt;
+ 136            Next to the Students&#x27; Centre&lt;br&gt;
+ 137            Moi University Main Campus, Kesses&lt;br&gt;
+ 138            Phone: &lt;a href=&quot;tel:+254700000000&quot;&gt;0700 000 000&lt;/a&gt;&lt;br&gt;
+ 139            Email: &lt;a href=&quot;mailto:<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="a9daddc8cecccfc0ddc7ccdadac4c6c0e9cec4c8c0c587cac6c4">[email&#160;protected]</a>&quot;&gt;<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4f3c3b2e282a29263b212a3c3c2220260f28222e2623612c2022">[email&#160;protected]</a>&lt;/a&gt;
+ 140          &lt;/address&gt;
+ 141        &lt;/div&gt;
+ 142        &lt;div&gt;
+ 143          &lt;!-- STEP 30 | INLINE JAVASCRIPT: smooth Back to top button (Part F) --&gt;
+ 144          &lt;button type=&quot;button&quot; class=&quot;top-btn&quot; onclick=&quot;window.scrollTo({ top: 0, behavior: &#x27;smooth&#x27; });&quot;&gt;Back to top &amp;uarr;&lt;/button&gt;
+ 145        &lt;/div&gt;
+ 146      &lt;/div&gt;
+ 147      &lt;p class=&quot;copyright&quot;&gt;&amp;copy; &lt;span id=&quot;year&quot;&gt;2026&lt;/span&gt; StageFitness, Moi University.&lt;/p&gt;
+ 148    &lt;/footer&gt;
+ 149  
+ 150    &lt;!-- STEP 26 | EXTERNAL JAVASCRIPT: load js/main.js at the end of &lt;body&gt; (Part F) --&gt;
+ 151    &lt;script src=&quot;js/main.js&quot;&gt;&lt;/script&gt;
+ 152  &lt;/body&gt;
+ 153  &lt;/html&gt;</code></pre>
+      </div>
+      <div class="test-box">
+        <h3>✔ Test in your browser after saving <code>index.html</code></h3>
+        <ul><li>Open index.html with Live Server (or double-click it in File Explorer).</li><li>Check the browser tab reads &quot;StageFitness | Home&quot; and the hero photo appears behind &quot;Train Hard. Study Smart.&quot;</li><li>Confirm Home is underlined in orange in the dark header, and the yellow first-year offer banner sits directly under the hero (Step 15 inline CSS).</li><li>Check the greeting reads Good morning / afternoon / evening, Comrade! Ready to train? depending on your computer clock.</li><li>Scroll to the footer: year shows 2026 automatically; click &quot;Back to top ↑&quot; and confirm it scrolls smoothly to the top.</li></ul>
+      </div>
+    </section>
+    <section id="css-style-css" class="panel">
+      <div class="file-head">
+        <div>
+          <h2>css/style.css <span class="badge">508 lines</span></h2>
+          <p class="steps">Steps 10–14, 18–19, 21, 25, 27 (All shared EXTERNAL CSS: variables, Flexbox, tables, FAQ, forms, mobile media query)</p>
+        </div>
+        <div class="actions">
+          <button class="btn" onclick="copyCode('css-style-css')">Copy Full Code</button>
+          <button class="btn secondary" onclick="selectCode('css-style-css')">Select All Code</button>
+        </div>
+      </div>
+      <div class="howto"><strong>Create in VS Code:</strong> In VS Code Explorer, click &quot;New Folder&quot;, name it css. Right-click the css folder → New File → type style.css. Paste the code and press Ctrl + S.</div>
+      <div class="code-wrap">
+        <pre id="code-css-style-css"><code>   1  /* ==========================================================================
+   2     StageFitness Gym Website - EXTERNAL STYLESHEET (css/style.css)
+   3     CSC 114 | Josephine Wanjiru - COM/B/10267/26
+   4  
+   5     TABLE OF CONTENTS (in the order you typed them in VS Code):
+   6       Step 10 -&gt; 1. Colour palette &amp; 2. Base styles
+   7       Step 11 -&gt; 3. Header and navigation
+   8       Step 12 -&gt; 4. Hero, page banner and buttons
+   9       Step 13 -&gt; 5. Sections, layout and cards (Flexbox)
+  10       Step 14 -&gt; 6. Testimonials, info box and footer
+  11       Step 18 -&gt; 7. Tables
+  12       Step 19 -&gt; 8. Lists on the Classes page
+  13       Step 21 -&gt; 9. FAQ (details and summary)
+  14       Step 25 -&gt; 10. Forms
+  15       Step 27 -&gt; 11. Responsive design (@media max-width: 700px)
+  16     Tip in VS Code: press Ctrl+F and type &quot;STEP&quot; to jump between sections.
+  17     ========================================================================== */
+  18  
+  19  /* ---------- STEP 10 | 1. Colour palette (CSS variables) ---------- */
+  20  :root {
+  21    --primary: #ff5a1f;        /* energetic orange */
+  22    --primary-dark: #c2410c;   /* darker orange for links and hover */
+  23    --dark: #1b1e23;           /* charcoal for header and footer */
+  24    --light: #f5f6f8;          /* light grey page background */
+  25    --text: #2b2b2b;           /* main text colour */
+  26    --accent: #2bb673;         /* green for success messages */
+  27    --radius: 8px;             /* rounded corners */
+  28  }
+  29  
+  30  /* ---------- STEP 10 | 2. Base styles ---------- */
+  31  * {
+  32    box-sizing: border-box;
+  33  }
+  34  
+  35  body {
+  36    margin: 0;
+  37    font-family: &quot;Segoe UI&quot;, Arial, sans-serif;
+  38    line-height: 1.6;
+  39    color: var(--text);
+  40    background-color: var(--light);
+  41  }
+  42  
+  43  img {
+  44    max-width: 100%;
+  45    height: auto;
+  46    display: block;
+  47  }
+  48  
+  49  h1, h2, h3 {
+  50    line-height: 1.2;
+  51    color: var(--dark);
+  52  }
+  53  
+  54  a {
+  55    color: var(--primary-dark);
+  56  }
+  57  
+  58  button {
+  59    font-family: inherit;        /* buttons do not inherit the font by default */
+  60  }
+  61  
+  62  .container {
+  63    width: 90%;
+  64    max-width: 1100px;
+  65    margin: 0 auto;
+  66  }
+  67  
+  68  /* ---------- STEP 11 | 3. Header and navigation ---------- */
+  69  .site-header {
+  70    background-color: var(--dark);
+  71    position: sticky;
+  72    top: 0;
+  73    z-index: 10;
+  74  }
+  75  
+  76  .header-inner {
+  77    display: flex;
+  78    justify-content: space-between;
+  79    align-items: center;
+  80    flex-wrap: wrap;
+  81    padding: 0.8rem 0;
+  82  }
+  83  
+  84  .logo {
+  85    color: white;
+  86    font-size: 1.6rem;
+  87    font-weight: bold;
+  88    text-decoration: none;
+  89  }
+  90  
+  91  .logo span {
+  92    color: var(--primary);
+  93  }
+  94  
+  95  .nav-links {
+  96    list-style: none;
+  97    display: flex;
+  98    gap: 1.5rem;
+  99    margin: 0;
+ 100    padding: 0;
+ 101  }
+ 102  
+ 103  .nav-links a {
+ 104    color: white;
+ 105    text-decoration: none;
+ 106    padding: 0.3rem 0;
+ 107    border-bottom: 3px solid transparent;
+ 108  }
+ 109  
+ 110  .nav-links a:hover,
+ 111  .nav-links a.active {
+ 112    color: var(--primary);
+ 113    border-bottom-color: var(--primary);
+ 114  }
+ 115  
+ 116  .menu-toggle {
+ 117    display: none;               /* hidden on big screens */
+ 118    background: none;
+ 119    border: 2px solid white;
+ 120    color: white;
+ 121    font-size: 1rem;
+ 122    padding: 0.3rem 0.7rem;
+ 123    border-radius: 4px;
+ 124    cursor: pointer;
+ 125  }
+ 126  
+ 127  /* ---------- STEP 12 | 4. Hero, page banner and buttons ---------- */
+ 128  .hero {
+ 129    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+ 130                      url(&quot;../images/hero.jpg&quot;);
+ 131    background-color: var(--dark);
+ 132    background-size: cover;
+ 133    background-position: center;
+ 134    color: white;
+ 135    text-align: center;
+ 136    padding: 6rem 1rem;
+ 137  }
+ 138  
+ 139  .hero h1 {
+ 140    color: white;
+ 141    font-size: 2.8rem;
+ 142    margin: 0.3rem 0 1rem;
+ 143  }
+ 144  
+ 145  .greeting {
+ 146    color: var(--primary);
+ 147    font-weight: bold;
+ 148    text-transform: uppercase;
+ 149    letter-spacing: 2px;
+ 150  }
+ 151  
+ 152  .page-banner {
+ 153    background-color: var(--dark);
+ 154    color: white;
+ 155    padding: 2.5rem 0;
+ 156    border-bottom: 5px solid var(--primary);
+ 157  }
+ 158  
+ 159  .page-banner h1 {
+ 160    color: white;
+ 161    margin: 0;
+ 162  }
+ 163  
+ 164  .btn {
+ 165    display: inline-block;
+ 166    background-color: var(--primary);
+ 167    color: white;
+ 168    border: none;
+ 169    padding: 0.8rem 1.6rem;
+ 170    border-radius: var(--radius);
+ 171    font-size: 1rem;
+ 172    font-weight: bold;
+ 173    text-decoration: none;
+ 174    cursor: pointer;
+ 175  }
+ 176  
+ 177  .btn:hover {
+ 178    background-color: var(--primary-dark);
+ 179  }
+ 180  
+ 181  .btn-secondary {
+ 182    background-color: #6b7280;
+ 183  }
+ 184  
+ 185  /* ---------- STEP 13 | 5. Sections, layout and cards (Flexbox) ---------- */
+ 186  .section {
+ 187    padding: 2.5rem 0;
+ 188  }
+ 189  
+ 190  .two-col {
+ 191    display: flex;
+ 192    flex-wrap: wrap;
+ 193    gap: 2rem;
+ 194  }
+ 195  
+ 196  .two-col &gt; * {
+ 197    flex: 1 1 300px;             /* grow, shrink, start at 300px wide */
+ 198  }
+ 199  
+ 200  figure {
+ 201    margin: 0;
+ 202  }
+ 203  
+ 204  figure img {
+ 205    border-radius: var(--radius);
+ 206  }
+ 207  
+ 208  figcaption {
+ 209    font-style: italic;
+ 210    font-size: 0.9rem;
+ 211    text-align: center;
+ 212    padding-top: 0.4rem;
+ 213  }
+ 214  
+ 215  .tick-list {
+ 216    list-style: none;
+ 217    padding-left: 0;
+ 218  }
+ 219  
+ 220  .tick-list li::before {
+ 221    content: &quot;\2714  &quot;;          /* a tick symbol */
+ 222    color: var(--accent);
+ 223    font-weight: bold;
+ 224  }
+ 225  
+ 226  .card-grid {
+ 227    display: flex;
+ 228    flex-wrap: wrap;
+ 229    gap: 1.5rem;
+ 230  }
+ 231  
+ 232  .card {
+ 233    flex: 1 1 250px;
+ 234    background-color: white;
+ 235    border-radius: var(--radius);
+ 236    overflow: hidden;
+ 237    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+ 238  }
+ 239  
+ 240  .card img {
+ 241    height: 180px;
+ 242    width: 100%;
+ 243    object-fit: cover;
+ 244  }
+ 245  
+ 246  .card-body {
+ 247    padding: 1rem 1.2rem;
+ 248  }
+ 249  
+ 250  /* ---------- STEP 14 | 6. Testimonials, info box and footer ---------- */
+ 251  blockquote {
+ 252    margin: 1rem 0 0;
+ 253    padding: 0.5rem 1rem;
+ 254    border-left: 5px solid var(--primary);
+ 255    background-color: white;
+ 256    font-style: italic;
+ 257  }
+ 258  
+ 259  .quote-author {
+ 260    margin-top: 0.3rem;
+ 261    font-size: 0.9rem;
+ 262    color: #555;
+ 263  }
+ 264  
+ 265  .info-box {
+ 266    background-color: white;
+ 267    padding: 1rem 1.5rem;
+ 268    border-radius: var(--radius);
+ 269    border-top: 6px solid var(--primary);
+ 270  }
+ 271  
+ 272  .hours {
+ 273    padding-left: 1.2rem;
+ 274  }
+ 275  
+ 276  .site-footer {
+ 277    background-color: var(--dark);
+ 278    color: #cccccc;
+ 279    padding: 2rem 0 1rem;
+ 280    margin-top: 2rem;
+ 281  }
+ 282  
+ 283  .site-footer h3 {
+ 284    color: white;
+ 285  }
+ 286  
+ 287  .site-footer a {
+ 288    color: var(--primary);
+ 289  }
+ 290  
+ 291  .footer-inner {
+ 292    display: flex;
+ 293    flex-wrap: wrap;
+ 294    justify-content: space-between;
+ 295    align-items: center;
+ 296    gap: 1.5rem;
+ 297  }
+ 298  
+ 299  address {
+ 300    font-style: normal;
+ 301  }
+ 302  
+ 303  .top-btn {
+ 304    background-color: transparent;
+ 305    color: white;
+ 306    border: 2px solid var(--primary);
+ 307    padding: 0.6rem 1.2rem;
+ 308    border-radius: var(--radius);
+ 309    cursor: pointer;
+ 310  }
+ 311  
+ 312  .top-btn:hover {
+ 313    background-color: var(--primary);
+ 314  }
+ 315  
+ 316  .copyright {
+ 317    text-align: center;
+ 318    font-size: 0.9rem;
+ 319    border-top: 1px solid #444444;
+ 320    margin-top: 1.5rem;
+ 321    padding-top: 1rem;
+ 322  }
+ 323  
+ 324  /* ---------- STEP 18 | 7. Tables ---------- */
+ 325  .table-wrap {
+ 326    overflow-x: auto;            /* scroll sideways on small screens */
+ 327  }
+ 328  
+ 329  table {
+ 330    width: 100%;
+ 331    border-collapse: collapse;
+ 332    background-color: white;
+ 333    margin-bottom: 1.5rem;
+ 334  }
+ 335  
+ 336  caption {
+ 337    font-weight: bold;
+ 338    text-align: left;
+ 339    padding: 0.5rem 0;
+ 340  }
+ 341  
+ 342  th,
+ 343  td {
+ 344    border: 1px solid #dddddd;
+ 345    padding: 0.6rem;
+ 346    text-align: center;
+ 347  }
+ 348  
+ 349  thead th {
+ 350    background-color: var(--dark);
+ 351    color: white;
+ 352  }
+ 353  
+ 354  tbody th {
+ 355    background-color: #ffe9df;
+ 356  }
+ 357  
+ 358  tbody tr:nth-child(even) {
+ 359    background-color: #f9f9f9;
+ 360  }
+ 361  
+ 362  tbody tr:hover {
+ 363    background-color: #fff3cd;
+ 364  }
+ 365  
+ 366  tfoot td {
+ 367    font-style: italic;
+ 368    background-color: #eeeeee;
+ 369  }
+ 370  
+ 371  /* ---------- STEP 19 | 8. Lists on the Classes page ---------- */
+ 372  .class-list dt {
+ 373    font-weight: bold;
+ 374    color: var(--primary-dark);
+ 375    margin-top: 0.8rem;
+ 376  }
+ 377  
+ 378  .class-list dd {
+ 379    margin-left: 1rem;
+ 380  }
+ 381  
+ 382  /* ---------- STEP 21 | 9. FAQ (details and summary) ---------- */
+ 383  details {
+ 384    background-color: white;
+ 385    border-radius: var(--radius);
+ 386    padding: 0.8rem 1rem;
+ 387    margin-bottom: 0.6rem;
+ 388  }
+ 389  
+ 390  summary {
+ 391    font-weight: bold;
+ 392    cursor: pointer;
+ 393  }
+ 394  
+ 395  /* ---------- STEP 25 | 10. Forms ---------- */
+ 396  form {
+ 397    background-color: white;
+ 398    padding: 1.5rem;
+ 399    border-radius: var(--radius);
+ 400  }
+ 401  
+ 402  fieldset {
+ 403    border: 1px solid #dddddd;
+ 404    border-radius: var(--radius);
+ 405    padding: 1rem 1.2rem;
+ 406    margin: 0 0 1.2rem;
+ 407  }
+ 408  
+ 409  legend {
+ 410    font-weight: bold;
+ 411    color: var(--primary-dark);
+ 412    padding: 0 0.4rem;
+ 413  }
+ 414  
+ 415  label {
+ 416    display: block;
+ 417    font-weight: 600;
+ 418    margin: 0.8rem 0 0.3rem;
+ 419  }
+ 420  
+ 421  input[type=&quot;text&quot;],
+ 422  input[type=&quot;email&quot;],
+ 423  input[type=&quot;tel&quot;],
+ 424  input[type=&quot;date&quot;],
+ 425  input[type=&quot;number&quot;],
+ 426  select,
+ 427  textarea {
+ 428    width: 100%;
+ 429    padding: 0.6rem;
+ 430    border: 1px solid #bbbbbb;
+ 431    border-radius: 4px;
+ 432    font: inherit;
+ 433  }
+ 434  
+ 435  input:focus,
+ 436  select:focus,
+ 437  textarea:focus {
+ 438    outline: 2px solid var(--primary);
+ 439    border-color: var(--primary);
+ 440  }
+ 441  
+ 442  .choice-group {
+ 443    border: none;
+ 444    padding: 0;
+ 445    margin: 1rem 0 0;
+ 446  }
+ 447  
+ 448  .choice-group legend {
+ 449    color: var(--text);
+ 450    padding: 0;
+ 451  }
+ 452  
+ 453  .choice-group label {
+ 454    display: inline-block;
+ 455    font-weight: normal;
+ 456    margin-right: 1.2rem;
+ 457  }
+ 458  
+ 459  .agree {
+ 460    font-weight: normal;
+ 461  }
+ 462  
+ 463  .required {
+ 464    color: #dc2626;
+ 465  }
+ 466  
+ 467  .form-buttons {
+ 468    display: flex;
+ 469    gap: 1rem;
+ 470    margin-top: 1.2rem;
+ 471  }
+ 472  
+ 473  .form-message {
+ 474    background-color: #e3f7ec;
+ 475    border-left: 6px solid var(--accent);
+ 476    padding: 1rem;
+ 477    border-radius: var(--radius);
+ 478  }
+ 479  
+ 480  /* ---------- STEP 27 | 11. Responsive design (small screens) ---------- */
+ 481  @media (max-width: 700px) {
+ 482    .menu-toggle {
+ 483      display: block;            /* show the Menu button */
+ 484    }
+ 485  
+ 486    .main-nav {
+ 487      width: 100%;
+ 488    }
+ 489  
+ 490    .nav-links {
+ 491      display: none;             /* hide the links until the button is clicked */
+ 492      flex-direction: column;
+ 493      gap: 0.5rem;
+ 494      padding-top: 1rem;
+ 495    }
+ 496  
+ 497    .nav-links.open {
+ 498      display: flex;             /* JavaScript adds the class &quot;open&quot; */
+ 499    }
+ 500  
+ 501    .hero {
+ 502      padding: 4rem 1rem;
+ 503    }
+ 504  
+ 505    .hero h1 {
+ 506      font-size: 2rem;
+ 507    }
+ 508  }</code></pre>
+      </div>
+      <div class="test-box">
+        <h3>✔ Test in your browser after saving <code>css/style.css</code></h3>
+        <ul><li>Refresh index.html: charcoal sticky header, orange buttons, 2-column sections, and 3 equal class cards with 180px photos should appear.</li><li>Drag the browser window narrower (or press F12 → Ctrl+Shift+M and pick iPhone 12): cards and columns should stack, and the ☰ Menu button should appear at 700px or less.</li><li>Press Tab on the page: links and form controls must show a visible focus outline.</li></ul>
+      </div>
+    </section>
+    <section id="classes-html" class="panel">
+      <div class="file-head">
+        <div>
+          <h2>classes.html <span class="badge">184 lines</span></h2>
+          <p class="steps">Steps 16–19, 26, 30 (Part D: shared header/footer with Classes active, timetable with colspan/rowspan, dl/ol/nested ul)</p>
+        </div>
+        <div class="actions">
+          <button class="btn" onclick="copyCode('classes-html')">Copy Full Code</button>
+          <button class="btn secondary" onclick="selectCode('classes-html')">Select All Code</button>
+        </div>
+      </div>
+      <div class="howto"><strong>Create in VS Code:</strong> Click &quot;New File&quot; in the root folder (not inside css), name it classes.html, paste the code and press Ctrl + S.</div>
+      <div class="code-wrap">
+        <pre id="code-classes-html"><code>   1  &lt;!DOCTYPE html&gt;
+   2  &lt;html lang=&quot;en&quot;&gt;
+   3  &lt;head&gt;
+   4    &lt;meta charset=&quot;UTF-8&quot;&gt;
+   5    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+   6    &lt;meta name=&quot;description&quot; content=&quot;StageFitness weekly class timetable, class descriptions and booking steps at Moi University Main Campus.&quot;&gt;
+   7    &lt;title&gt;StageFitness | Classes &amp;amp; Timetable&lt;/title&gt;
+   8  
+   9    &lt;!-- STEP 16 | EXTERNAL CSS: link the shared stylesheet css/style.css (Part D) --&gt;
+  10    &lt;link rel=&quot;stylesheet&quot; href=&quot;css/style.css&quot;&gt;
+  11  &lt;/head&gt;
+  12  &lt;body&gt;
+  13    &lt;!-- ============================================================
+  14       STEP 16 | SHARED HEADER &amp; NAV (active link moved to Classes)
+  15       ============================================================ --&gt;
+  16    &lt;header class=&quot;site-header&quot;&gt;
+  17      &lt;div class=&quot;container header-inner&quot;&gt;
+  18        &lt;a href=&quot;index.html&quot; class=&quot;logo&quot;&gt;Stage&lt;span&gt;Fitness&lt;/span&gt;&lt;/a&gt;
+  19  
+  20        &lt;button type=&quot;button&quot; id=&quot;menu-toggle&quot; class=&quot;menu-toggle&quot; aria-expanded=&quot;false&quot;&gt;&amp;#9776; Menu&lt;/button&gt;
+  21  
+  22        &lt;nav class=&quot;main-nav&quot; aria-label=&quot;Main navigation&quot;&gt;
+  23          &lt;ul id=&quot;nav-links&quot; class=&quot;nav-links&quot;&gt;
+  24            &lt;li&gt;&lt;a href=&quot;index.html&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+  25            &lt;li&gt;&lt;a href=&quot;classes.html&quot; class=&quot;active&quot; aria-current=&quot;page&quot;&gt;Classes&lt;/a&gt;&lt;/li&gt;
+  26            &lt;li&gt;&lt;a href=&quot;membership.html&quot;&gt;Membership&lt;/a&gt;&lt;/li&gt;
+  27            &lt;li&gt;&lt;a href=&quot;bmi.html&quot;&gt;BMI Calculator&lt;/a&gt;&lt;/li&gt;
+  28          &lt;/ul&gt;
+  29        &lt;/nav&gt;
+  30      &lt;/div&gt;
+  31    &lt;/header&gt;
+  32  
+  33    &lt;!-- ============================================================
+  34       STEP 17 | MAIN CONTENT: PAGE BANNER + WEEKLY TIMETABLE (Part D)
+  35       ============================================================ --&gt;
+  36    &lt;main&gt;
+  37  
+  38      &lt;section class=&quot;page-banner&quot;&gt;
+  39        &lt;div class=&quot;container&quot;&gt;
+  40          &lt;h1&gt;Classes &amp;amp; Timetable&lt;/h1&gt;
+  41          &lt;p&gt;All group classes are FREE for registered members.&lt;/p&gt;
+  42        &lt;/div&gt;
+  43      &lt;/section&gt;
+  44  
+  45      &lt;!-- STEP 17 (cont.) | Timetable: caption, thead, tbody, tfoot, colspan=&quot;5&quot; &amp; rowspan=&quot;2&quot; --&gt;
+  46      &lt;section class=&quot;container section&quot;&gt;
+  47        &lt;h2&gt;Weekly timetable&lt;/h2&gt;
+  48        &lt;div class=&quot;table-wrap&quot;&gt;
+  49          &lt;table class=&quot;timetable&quot;&gt;
+  50            &lt;caption&gt;StageFitness weekly class timetable - Semester 1&lt;/caption&gt;
+  51            &lt;thead&gt;
+  52              &lt;tr&gt;
+  53                &lt;th scope=&quot;col&quot;&gt;Time&lt;/th&gt;
+  54                &lt;th scope=&quot;col&quot;&gt;Mon&lt;/th&gt;
+  55                &lt;th scope=&quot;col&quot;&gt;Tue&lt;/th&gt;
+  56                &lt;th scope=&quot;col&quot;&gt;Wed&lt;/th&gt;
+  57                &lt;th scope=&quot;col&quot;&gt;Thu&lt;/th&gt;
+  58                &lt;th scope=&quot;col&quot;&gt;Fri&lt;/th&gt;
+  59                &lt;th scope=&quot;col&quot;&gt;Sat&lt;/th&gt;
+  60              &lt;/tr&gt;
+  61            &lt;/thead&gt;
+  62            &lt;tbody&gt;
+  63              &lt;tr&gt;
+  64                &lt;th scope=&quot;row&quot;&gt;6:00 - 7:00 AM&lt;/th&gt;
+  65                &lt;td&gt;HIIT&lt;/td&gt;
+  66                &lt;td&gt;Spinning&lt;/td&gt;
+  67                &lt;td&gt;HIIT&lt;/td&gt;
+  68                &lt;td&gt;Spinning&lt;/td&gt;
+  69                &lt;td&gt;HIIT&lt;/td&gt;
+  70                &lt;td&gt;Campus Fun Run&lt;/td&gt;
+  71              &lt;/tr&gt;
+  72              &lt;tr&gt;
+  73                &lt;th scope=&quot;row&quot;&gt;12:30 - 1:30 PM&lt;/th&gt;
+  74                &lt;td colspan=&quot;5&quot;&gt;Lunch-hour Express Circuit (30 minutes, every weekday)&lt;/td&gt;
+  75                &lt;td&gt;Yoga &amp;amp; Stretch&lt;/td&gt;
+  76              &lt;/tr&gt;
+  77              &lt;tr&gt;
+  78                &lt;th scope=&quot;row&quot;&gt;5:00 - 6:00 PM&lt;/th&gt;
+  79                &lt;td&gt;Zumba&lt;/td&gt;
+  80                &lt;td&gt;Strength Basics&lt;/td&gt;
+  81                &lt;td rowspan=&quot;2&quot;&gt;Strength Clinic&lt;br&gt;(2 hours)&lt;/td&gt;
+  82                &lt;td&gt;Zumba&lt;/td&gt;
+  83                &lt;td&gt;Aerobics&lt;/td&gt;
+  84                &lt;td&gt;Open Gym&lt;/td&gt;
+  85              &lt;/tr&gt;
+  86              &lt;tr&gt;
+  87                &lt;th scope=&quot;row&quot;&gt;6:00 - 7:00 PM&lt;/th&gt;
+  88                &lt;td&gt;Yoga&lt;/td&gt;
+  89                &lt;td&gt;Boxing Fitness&lt;/td&gt;
+  90                &lt;td&gt;Yoga&lt;/td&gt;
+  91                &lt;td&gt;Boxing Fitness&lt;/td&gt;
+  92                &lt;td&gt;Closed&lt;/td&gt;
+  93              &lt;/tr&gt;
+  94            &lt;/tbody&gt;
+  95            &lt;tfoot&gt;
+  96              &lt;tr&gt;
+  97                &lt;td colspan=&quot;7&quot;&gt;Bring a towel and a water bottle. Please arrive 5 minutes early.&lt;/td&gt;
+  98              &lt;/tr&gt;
+  99            &lt;/tfoot&gt;
+ 100          &lt;/table&gt;
+ 101        &lt;/div&gt;
+ 102      &lt;/section&gt;
+ 103  
+ 104      &lt;!-- STEP 19 | Lists: description (&lt;dl&gt;), ordered (&lt;ol&gt;) &amp; nested (&lt;ul&gt;) + figure (Part D) --&gt;
+ 105      &lt;section class=&quot;container section two-col&quot;&gt;
+ 106        &lt;div&gt;
+ 107          &lt;h2&gt;Class descriptions&lt;/h2&gt;
+ 108          &lt;dl class=&quot;class-list&quot;&gt;
+ 109            &lt;dt&gt;HIIT&lt;/dt&gt;
+ 110            &lt;dd&gt;Short bursts of intense exercise with short rests. Builds fitness quickly.&lt;/dd&gt;
+ 111            &lt;dt&gt;Spinning&lt;/dt&gt;
+ 112            &lt;dd&gt;Indoor cycling to music on stationary bikes. Great for legs and stamina.&lt;/dd&gt;
+ 113            &lt;dt&gt;Zumba &amp;amp; Aerobics&lt;/dt&gt;
+ 114            &lt;dd&gt;Dance workouts to Afro-pop and Latin beats. No dance experience needed!&lt;/dd&gt;
+ 115            &lt;dt&gt;Strength Basics &amp;amp; Strength Clinic&lt;/dt&gt;
+ 116            &lt;dd&gt;Learn safe technique for squats, deadlifts and bench press with a trainer.&lt;/dd&gt;
+ 117            &lt;dt&gt;Yoga &amp;amp; Stretch&lt;/dt&gt;
+ 118            &lt;dd&gt;Improves flexibility, balance and helps reduce exam stress.&lt;/dd&gt;
+ 119            &lt;dt&gt;Boxing Fitness&lt;/dt&gt;
+ 120            &lt;dd&gt;Pad work and bag drills for fitness. No sparring.&lt;/dd&gt;
+ 121          &lt;/dl&gt;
+ 122        &lt;/div&gt;
+ 123  
+ 124        &lt;div&gt;
+ 125          &lt;h2&gt;How to book a class&lt;/h2&gt;
+ 126          &lt;ol&gt;
+ 127            &lt;li&gt;Register on the &lt;a href=&quot;membership.html&quot;&gt;Membership&lt;/a&gt; page.&lt;/li&gt;
+ 128            &lt;li&gt;Activate your membership at the front desk with your student or staff ID.&lt;/li&gt;
+ 129            &lt;li&gt;Write your name on the class sign-up sheet at least &lt;strong&gt;1 hour&lt;/strong&gt; before the class.&lt;/li&gt;
+ 130            &lt;li&gt;Arrive 5 minutes early to warm up.&lt;/li&gt;
+ 131          &lt;/ol&gt;
+ 132  
+ 133          &lt;h3&gt;What to bring&lt;/h3&gt;
+ 134          &lt;ul&gt;
+ 135            &lt;li&gt;Clothing
+ 136              &lt;ul&gt;
+ 137                &lt;li&gt;Comfortable T-shirt and shorts or a tracksuit&lt;/li&gt;
+ 138                &lt;li&gt;Clean training shoes&lt;/li&gt;
+ 139              &lt;/ul&gt;
+ 140            &lt;/li&gt;
+ 141            &lt;li&gt;Essentials
+ 142              &lt;ul&gt;
+ 143                &lt;li&gt;Towel&lt;/li&gt;
+ 144                &lt;li&gt;Water bottle&lt;/li&gt;
+ 145                &lt;li&gt;Padlock for your locker&lt;/li&gt;
+ 146              &lt;/ul&gt;
+ 147            &lt;/li&gt;
+ 148          &lt;/ul&gt;
+ 149  
+ 150          &lt;figure&gt;
+ 151            &lt;img src=&quot;images/core.jpg&quot; alt=&quot;Woman doing sit-ups on a mat beside a large window&quot;&gt;
+ 152            &lt;figcaption&gt;Core and stretch session&lt;/figcaption&gt;
+ 153          &lt;/figure&gt;
+ 154        &lt;/div&gt;
+ 155      &lt;/section&gt;
+ 156  
+ 157    &lt;/main&gt;
+ 158  
+ 159    &lt;!-- ============================================================
+ 160       STEP 16 | SHARED FOOTER (Back to top button added in Step 30)
+ 161       ============================================================ --&gt;
+ 162    &lt;footer class=&quot;site-footer&quot;&gt;
+ 163      &lt;div class=&quot;container footer-inner&quot;&gt;
+ 164        &lt;div&gt;
+ 165          &lt;h3&gt;StageFitness&lt;/h3&gt;
+ 166          &lt;address&gt;
+ 167            Next to the Students&#x27; Centre&lt;br&gt;
+ 168            Moi University Main Campus, Kesses&lt;br&gt;
+ 169            Phone: &lt;a href=&quot;tel:+254700000000&quot;&gt;0700 000 000&lt;/a&gt;&lt;br&gt;
+ 170            Email: &lt;a href=&quot;mailto:<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="bccfc8dddbd9dad5c8d2d9cfcfd1d3d5fcdbd1ddd5d092dfd3d1">[email&#160;protected]</a>&quot;&gt;<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="becdcadfd9dbd8d7cad0dbcdcdd3d1d7fed9d3dfd7d290ddd1d3">[email&#160;protected]</a>&lt;/a&gt;
+ 171          &lt;/address&gt;
+ 172        &lt;/div&gt;
+ 173        &lt;div&gt;
+ 174          &lt;!-- STEP 30 | INLINE JAVASCRIPT: smooth Back to top button (Part F) --&gt;
+ 175          &lt;button type=&quot;button&quot; class=&quot;top-btn&quot; onclick=&quot;window.scrollTo({ top: 0, behavior: &#x27;smooth&#x27; });&quot;&gt;Back to top &amp;uarr;&lt;/button&gt;
+ 176        &lt;/div&gt;
+ 177      &lt;/div&gt;
+ 178      &lt;p class=&quot;copyright&quot;&gt;&amp;copy; &lt;span id=&quot;year&quot;&gt;2026&lt;/span&gt; StageFitness, Moi University.&lt;/p&gt;
+ 179    &lt;/footer&gt;
+ 180  
+ 181    &lt;!-- STEP 26 | EXTERNAL JAVASCRIPT: load js/main.js at the end of &lt;body&gt; (Part F) --&gt;
+ 182    &lt;script src=&quot;js/main.js&quot;&gt;&lt;/script&gt;
+ 183  &lt;/body&gt;
+ 184  &lt;/html&gt;</code></pre>
+      </div>
+      <div class="test-box">
+        <h3>✔ Test in your browser after saving <code>classes.html</code></h3>
+        <ul><li>From the Home page menu, click Classes — it must open classes.html and highlight Classes in orange.</li><li>Check the timetable: &quot;Lunch-hour Express Circuit&quot; spans Mon–Fri (colspan=&quot;5&quot;); Wednesday &quot;Strength Clinic (2 hours)&quot; spans the 5 PM and 6 PM rows (rowspan=&quot;2&quot;).</li><li>Hover over table rows to see the pale-yellow highlight; even rows have grey zebra stripes.</li><li>Below the table: Class descriptions (&lt;dl&gt;), 4 numbered booking steps (&lt;ol&gt;), nested &quot;What to bring&quot; bullets, and core.jpg photo.</li><li>On a 375px phone view, the page must NOT scroll sideways — only the timetable scrolls horizontally inside its box.</li></ul>
+      </div>
+    </section>
+    <section id="membership-html" class="panel">
+      <div class="file-head">
+        <div>
+          <h2>membership.html <span class="badge">239 lines</span></h2>
+          <p class="steps">Steps 20–26, 30 (Part E: fees table with inline &quot;Best value&quot; cell, details/summary FAQ, 3-fieldset registration form)</p>
+        </div>
+        <div class="actions">
+          <button class="btn" onclick="copyCode('membership-html')">Copy Full Code</button>
+          <button class="btn secondary" onclick="selectCode('membership-html')">Select All Code</button>
+        </div>
+      </div>
+      <div class="howto"><strong>Create in VS Code:</strong> Click &quot;New File&quot; in the root folder, name it membership.html, paste the code and press Ctrl + S.</div>
+      <div class="code-wrap">
+        <pre id="code-membership-html"><code>   1  &lt;!DOCTYPE html&gt;
+   2  &lt;html lang=&quot;en&quot;&gt;
+   3  &lt;head&gt;
+   4    &lt;meta charset=&quot;UTF-8&quot;&gt;
+   5    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+   6    &lt;meta name=&quot;description&quot; content=&quot;StageFitness membership fees, FAQs and online registration form for Moi University students, staff and community.&quot;&gt;
+   7    &lt;title&gt;StageFitness | Membership&lt;/title&gt;
+   8  
+   9    &lt;!-- STEP 20 | EXTERNAL CSS: link the shared stylesheet css/style.css (Part E) --&gt;
+  10    &lt;link rel=&quot;stylesheet&quot; href=&quot;css/style.css&quot;&gt;
+  11  &lt;/head&gt;
+  12  &lt;body&gt;
+  13    &lt;!-- ============================================================
+  14       STEP 20 | SHARED HEADER &amp; NAV (active link moved to Membership)
+  15       ============================================================ --&gt;
+  16    &lt;header class=&quot;site-header&quot;&gt;
+  17      &lt;div class=&quot;container header-inner&quot;&gt;
+  18        &lt;a href=&quot;index.html&quot; class=&quot;logo&quot;&gt;Stage&lt;span&gt;Fitness&lt;/span&gt;&lt;/a&gt;
+  19  
+  20        &lt;button type=&quot;button&quot; id=&quot;menu-toggle&quot; class=&quot;menu-toggle&quot; aria-expanded=&quot;false&quot;&gt;&amp;#9776; Menu&lt;/button&gt;
+  21  
+  22        &lt;nav class=&quot;main-nav&quot; aria-label=&quot;Main navigation&quot;&gt;
+  23          &lt;ul id=&quot;nav-links&quot; class=&quot;nav-links&quot;&gt;
+  24            &lt;li&gt;&lt;a href=&quot;index.html&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+  25            &lt;li&gt;&lt;a href=&quot;classes.html&quot;&gt;Classes&lt;/a&gt;&lt;/li&gt;
+  26            &lt;li&gt;&lt;a href=&quot;membership.html&quot; class=&quot;active&quot; aria-current=&quot;page&quot;&gt;Membership&lt;/a&gt;&lt;/li&gt;
+  27            &lt;li&gt;&lt;a href=&quot;bmi.html&quot;&gt;BMI Calculator&lt;/a&gt;&lt;/li&gt;
+  28          &lt;/ul&gt;
+  29        &lt;/nav&gt;
+  30      &lt;/div&gt;
+  31    &lt;/header&gt;
+  32  
+  33    &lt;!-- ============================================================
+  34       STEP 20 | MAIN CONTENT: BANNER, FEES TABLE &amp; BENEFITS (Part E)
+  35       ============================================================ --&gt;
+  36    &lt;main&gt;
+  37  
+  38      &lt;section class=&quot;page-banner&quot;&gt;
+  39        &lt;div class=&quot;container&quot;&gt;
+  40          &lt;h1&gt;Membership&lt;/h1&gt;
+  41          &lt;p&gt;Affordable plans for students, staff and the community.&lt;/p&gt;
+  42        &lt;/div&gt;
+  43      &lt;/section&gt;
+  44  
+  45      &lt;!-- STEP 20 (cont.) | Fees table (INLINE CSS on &quot;Best value&quot; cell) + tick-list + figure --&gt;
+  46      &lt;section class=&quot;container section two-col&quot;&gt;
+  47        &lt;div&gt;
+  48          &lt;h2&gt;Membership fees&lt;/h2&gt;
+  49          &lt;div class=&quot;table-wrap&quot;&gt;
+  50            &lt;table&gt;
+  51              &lt;caption&gt;Membership fees in Kenya Shillings (KSh)&lt;/caption&gt;
+  52              &lt;thead&gt;
+  53                &lt;tr&gt;
+  54                  &lt;th scope=&quot;col&quot;&gt;Category&lt;/th&gt;
+  55                  &lt;th scope=&quot;col&quot;&gt;Daily&lt;/th&gt;
+  56                  &lt;th scope=&quot;col&quot;&gt;Monthly&lt;/th&gt;
+  57                  &lt;th scope=&quot;col&quot;&gt;Semester&lt;/th&gt;
+  58                &lt;/tr&gt;
+  59              &lt;/thead&gt;
+  60              &lt;tbody&gt;
+  61                &lt;tr&gt;
+  62                  &lt;th scope=&quot;row&quot;&gt;Student&lt;/th&gt;
+  63                  &lt;td&gt;100&lt;/td&gt;
+  64                  &lt;td&gt;1,000&lt;/td&gt;
+  65                  &lt;!-- STEP 20 | INLINE CSS: highlight the best-value cell --&gt;
+  66                  &lt;td style=&quot;background-color: #ffe2d3; font-weight: bold;&quot;&gt;3,500 &amp;#9733; Best value&lt;/td&gt;
+  67                &lt;/tr&gt;
+  68                &lt;tr&gt;
+  69                  &lt;th scope=&quot;row&quot;&gt;Staff&lt;/th&gt;
+  70                  &lt;td&gt;200&lt;/td&gt;
+  71                  &lt;td&gt;2,000&lt;/td&gt;
+  72                  &lt;td&gt;7,000&lt;/td&gt;
+  73                &lt;/tr&gt;
+  74                &lt;tr&gt;
+  75                  &lt;th scope=&quot;row&quot;&gt;Community&lt;/th&gt;
+  76                  &lt;td&gt;300&lt;/td&gt;
+  77                  &lt;td&gt;3,000&lt;/td&gt;
+  78                  &lt;td&gt;10,000&lt;/td&gt;
+  79                &lt;/tr&gt;
+  80              &lt;/tbody&gt;
+  81            &lt;/table&gt;
+  82          &lt;/div&gt;
+  83  
+  84          &lt;h3&gt;Every membership includes&lt;/h3&gt;
+  85          &lt;ul class=&quot;tick-list&quot;&gt;
+  86            &lt;li&gt;Full access to the gym floor&lt;/li&gt;
+  87            &lt;li&gt;All group classes&lt;/li&gt;
+  88            &lt;li&gt;A free fitness assessment with a trainer&lt;/li&gt;
+  89            &lt;li&gt;Locker and shower access&lt;/li&gt;
+  90          &lt;/ul&gt;
+  91        &lt;/div&gt;
+  92  
+  93        &lt;figure&gt;
+  94          &lt;img src=&quot;images/weights.jpg&quot; alt=&quot;Man picking up a dumbbell from the weight rack&quot;&gt;
+  95          &lt;figcaption&gt;Free weights area&lt;/figcaption&gt;
+  96        &lt;/figure&gt;
+  97      &lt;/section&gt;
+  98  
+  99      &lt;!-- STEP 21 | Frequently asked questions: &lt;details&gt; &amp; &lt;summary&gt; (Part E) --&gt;
+ 100      &lt;section class=&quot;container section&quot;&gt;
+ 101        &lt;h2&gt;Frequently asked questions&lt;/h2&gt;
+ 102        &lt;details&gt;
+ 103          &lt;summary&gt;Can I pay with M-Pesa?&lt;/summary&gt;
+ 104          &lt;p&gt;Yes. Pay at the front desk using our M-Pesa till number, or in cash.&lt;/p&gt;
+ 105        &lt;/details&gt;
+ 106        &lt;details&gt;
+ 107          &lt;summary&gt;I have never been to a gym. Is that OK?&lt;/summary&gt;
+ 108          &lt;p&gt;Absolutely! Every new member gets a free induction session with a trainer.&lt;/p&gt;
+ 109        &lt;/details&gt;
+ 110        &lt;details&gt;
+ 111          &lt;summary&gt;What happens during the long holidays?&lt;/summary&gt;
+ 112          &lt;p&gt;Semester memberships can be paused during the long vacation at no cost.&lt;/p&gt;
+ 113        &lt;/details&gt;
+ 114      &lt;/section&gt;
+ 115  
+ 116      &lt;!-- ============================================================
+ 117       STEPS 22-24 | MEMBERSHIP REGISTRATION FORM (Part E)
+ 118       ============================================================ --&gt;
+ 119      &lt;section class=&quot;container section&quot;&gt;
+ 120        &lt;h2 id=&quot;join&quot;&gt;Membership registration form&lt;/h2&gt;
+ 121        &lt;p&gt;Fields marked &lt;span class=&quot;required&quot;&gt;*&lt;/span&gt; are required.&lt;/p&gt;
+ 122  
+ 123        &lt;form id=&quot;join-form&quot; action=&quot;#&quot; method=&quot;post&quot;&gt;
+ 124  
+ 125          &lt;!-- STEP 22 | Form part 1: personal details (text, email, tel + pattern, date) --&gt;
+ 126          &lt;fieldset&gt;
+ 127            &lt;legend&gt;1. Personal details&lt;/legend&gt;
+ 128  
+ 129            &lt;label for=&quot;fullname&quot;&gt;Full name &lt;span class=&quot;required&quot;&gt;*&lt;/span&gt;&lt;/label&gt;
+ 130            &lt;input type=&quot;text&quot; id=&quot;fullname&quot; name=&quot;fullname&quot; placeholder=&quot;e.g. Faith Chebet&quot; required&gt;
+ 131  
+ 132            &lt;label for=&quot;regno&quot;&gt;Registration or staff number&lt;/label&gt;
+ 133            &lt;input type=&quot;text&quot; id=&quot;regno&quot; name=&quot;regno&quot; placeholder=&quot;e.g. BSC/COM/0123/24&quot;&gt;
+ 134  
+ 135            &lt;label for=&quot;email&quot;&gt;Email address &lt;span class=&quot;required&quot;&gt;*&lt;/span&gt;&lt;/label&gt;
+ 136            &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; placeholder=&quot;<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="97eef8e2d7f2eff6fae7fbf2b9f4f8fa">[email&#160;protected]</a>&quot; required&gt;
+ 137  
+ 138            &lt;label for=&quot;phone&quot;&gt;Phone number &lt;span class=&quot;required&quot;&gt;*&lt;/span&gt;&lt;/label&gt;
+ 139            &lt;input type=&quot;tel&quot; id=&quot;phone&quot; name=&quot;phone&quot; placeholder=&quot;07XXXXXXXX&quot;
+ 140                   pattern=&quot;0[17][0-9]{8}&quot; title=&quot;10 digits starting with 07 or 01&quot; required&gt;
+ 141  
+ 142            &lt;label for=&quot;dob&quot;&gt;Date of birth&lt;/label&gt;
+ 143            &lt;input type=&quot;date&quot; id=&quot;dob&quot; name=&quot;dob&quot;&gt;
+ 144          &lt;/fieldset&gt;
+ 145  
+ 146          &lt;!-- STEP 23 | Form part 2: membership choice (select, radio group, checkboxes) --&gt;
+ 147          &lt;fieldset&gt;
+ 148            &lt;legend&gt;2. Membership choice&lt;/legend&gt;
+ 149  
+ 150            &lt;label for=&quot;category&quot;&gt;Category &lt;span class=&quot;required&quot;&gt;*&lt;/span&gt;&lt;/label&gt;
+ 151            &lt;select id=&quot;category&quot; name=&quot;category&quot; required&gt;
+ 152              &lt;option value=&quot;&quot;&gt;-- Select one --&lt;/option&gt;
+ 153              &lt;option value=&quot;Student&quot;&gt;Student&lt;/option&gt;
+ 154              &lt;option value=&quot;Staff&quot;&gt;Staff&lt;/option&gt;
+ 155              &lt;option value=&quot;Community&quot;&gt;Community&lt;/option&gt;
+ 156            &lt;/select&gt;
+ 157  
+ 158            &lt;fieldset class=&quot;choice-group&quot;&gt;
+ 159              &lt;legend&gt;Plan &lt;span class=&quot;required&quot;&gt;*&lt;/span&gt;&lt;/legend&gt;
+ 160              &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;plan&quot; value=&quot;Daily&quot; required&gt; Daily&lt;/label&gt;
+ 161              &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;plan&quot; value=&quot;Monthly&quot;&gt; Monthly&lt;/label&gt;
+ 162              &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;plan&quot; value=&quot;Semester&quot;&gt; Semester&lt;/label&gt;
+ 163            &lt;/fieldset&gt;
+ 164  
+ 165            &lt;label for=&quot;start&quot;&gt;Preferred start date&lt;/label&gt;
+ 166            &lt;input type=&quot;date&quot; id=&quot;start&quot; name=&quot;start&quot;&gt;
+ 167  
+ 168            &lt;fieldset class=&quot;choice-group&quot;&gt;
+ 169              &lt;legend&gt;Classes you are interested in&lt;/legend&gt;
+ 170              &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;interests&quot; value=&quot;HIIT&quot;&gt; HIIT&lt;/label&gt;
+ 171              &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;interests&quot; value=&quot;Spinning&quot;&gt; Spinning&lt;/label&gt;
+ 172              &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;interests&quot; value=&quot;Zumba&quot;&gt; Zumba&lt;/label&gt;
+ 173              &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;interests&quot; value=&quot;Strength&quot;&gt; Strength&lt;/label&gt;
+ 174              &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;interests&quot; value=&quot;Yoga&quot;&gt; Yoga&lt;/label&gt;
+ 175              &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;interests&quot; value=&quot;Boxing&quot;&gt; Boxing&lt;/label&gt;
+ 176            &lt;/fieldset&gt;
+ 177          &lt;/fieldset&gt;
+ 178  
+ 179          &lt;!-- STEP 24 | Form part 3: health &amp; goals, agreement, buttons &amp; thank-you message --&gt;
+ 180          &lt;fieldset&gt;
+ 181            &lt;legend&gt;3. Health and goals&lt;/legend&gt;
+ 182  
+ 183            &lt;label for=&quot;days&quot;&gt;How many days a week do you plan to train?&lt;/label&gt;
+ 184            &lt;input type=&quot;number&quot; id=&quot;days&quot; name=&quot;days&quot; min=&quot;1&quot; max=&quot;7&quot; value=&quot;3&quot;&gt;
+ 185  
+ 186            &lt;label for=&quot;level&quot;&gt;Current fitness level&lt;/label&gt;
+ 187            &lt;select id=&quot;level&quot; name=&quot;level&quot;&gt;
+ 188              &lt;option value=&quot;Beginner&quot;&gt;Beginner&lt;/option&gt;
+ 189              &lt;option value=&quot;Intermediate&quot;&gt;Intermediate&lt;/option&gt;
+ 190              &lt;option value=&quot;Advanced&quot;&gt;Advanced&lt;/option&gt;
+ 191            &lt;/select&gt;
+ 192  
+ 193            &lt;label for=&quot;health&quot;&gt;Any health conditions or injuries our trainers should know about?&lt;/label&gt;
+ 194            &lt;textarea id=&quot;health&quot; name=&quot;health&quot; rows=&quot;4&quot; placeholder=&quot;e.g. asthma, knee injury&quot;&gt;&lt;/textarea&gt;
+ 195          &lt;/fieldset&gt;
+ 196  
+ 197          &lt;label class=&quot;agree&quot;&gt;
+ 198            &lt;input type=&quot;checkbox&quot; name=&quot;agree&quot; required&gt;
+ 199            I agree to follow the StageFitness gym rules. &lt;span class=&quot;required&quot;&gt;*&lt;/span&gt;
+ 200          &lt;/label&gt;
+ 201  
+ 202          &lt;div class=&quot;form-buttons&quot;&gt;
+ 203            &lt;button type=&quot;submit&quot; class=&quot;btn&quot;&gt;Submit registration&lt;/button&gt;
+ 204            &lt;button type=&quot;reset&quot; class=&quot;btn btn-secondary&quot;&gt;Clear form&lt;/button&gt;
+ 205          &lt;/div&gt;
+ 206        &lt;/form&gt;
+ 207  
+ 208        &lt;!-- JavaScript shows the thank-you message here --&gt;
+ 209        &lt;p id=&quot;form-message&quot; class=&quot;form-message&quot; hidden&gt;&lt;/p&gt;
+ 210      &lt;/section&gt;
+ 211  
+ 212    &lt;/main&gt;
+ 213  
+ 214    &lt;!-- ============================================================
+ 215       STEP 20 | SHARED FOOTER (Back to top button added in Step 30)
+ 216       ============================================================ --&gt;
+ 217    &lt;footer class=&quot;site-footer&quot;&gt;
+ 218      &lt;div class=&quot;container footer-inner&quot;&gt;
+ 219        &lt;div&gt;
+ 220          &lt;h3&gt;StageFitness&lt;/h3&gt;
+ 221          &lt;address&gt;
+ 222            Next to the Students&#x27; Centre&lt;br&gt;
+ 223            Moi University Main Campus, Kesses&lt;br&gt;
+ 224            Phone: &lt;a href=&quot;tel:+254700000000&quot;&gt;0700 000 000&lt;/a&gt;&lt;br&gt;
+ 225            Email: &lt;a href=&quot;mailto:<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="f58681949290939c819b908686989a9cb59298949c99db969a98">[email&#160;protected]</a>&quot;&gt;<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1b686f7a7c7e7d726f757e68687674725b7c767a727735787476">[email&#160;protected]</a>&lt;/a&gt;
+ 226          &lt;/address&gt;
+ 227        &lt;/div&gt;
+ 228        &lt;div&gt;
+ 229          &lt;!-- STEP 30 | INLINE JAVASCRIPT: smooth Back to top button (Part F) --&gt;
+ 230          &lt;button type=&quot;button&quot; class=&quot;top-btn&quot; onclick=&quot;window.scrollTo({ top: 0, behavior: &#x27;smooth&#x27; });&quot;&gt;Back to top &amp;uarr;&lt;/button&gt;
+ 231        &lt;/div&gt;
+ 232      &lt;/div&gt;
+ 233      &lt;p class=&quot;copyright&quot;&gt;&amp;copy; &lt;span id=&quot;year&quot;&gt;2026&lt;/span&gt; StageFitness, Moi University.&lt;/p&gt;
+ 234    &lt;/footer&gt;
+ 235  
+ 236    &lt;!-- STEP 26 | EXTERNAL JAVASCRIPT: load js/main.js at the end of &lt;body&gt; (Part F) --&gt;
+ 237    &lt;script src=&quot;js/main.js&quot;&gt;&lt;/script&gt;
+ 238  &lt;/body&gt;
+ 239  &lt;/html&gt;</code></pre>
+      </div>
+      <div class="test-box">
+        <h3>✔ Test in your browser after saving <code>membership.html</code></h3>
+        <ul><li>Open Membership from the menu: Membership is highlighted in orange; &quot;3,500 ★ Best value&quot; cell is shaded light orange (inline CSS).</li><li>Click each FAQ question — it opens and closes with no JavaScript.</li><li>Validation test 1: click &quot;Submit registration&quot; while empty → browser points to &quot;Full name&quot;.</li><li>Validation test 2: enter email faith-at-gmail → browser complains about missing &quot;@&quot;.</li><li>Validation test 3: enter phone 12345 → browser shows &quot;10 digits starting with 07 or 01&quot;. Use 0712345678 to pass.</li><li>Valid submit: fill required fields, pick Category + Plan, tick &quot;I agree...&quot;, submit → green thank-you message appears below the form and the form clears.</li></ul>
+      </div>
+    </section>
+    <section id="js-main-js" class="panel">
+      <div class="file-head">
+        <div>
+          <h2>js/main.js <span class="badge">63 lines</span></h2>
+          <p class="steps">Steps 26–29 (Part F: EXTERNAL JS — footer year, mobile menu toggle, time-of-day greeting, form thank-you message)</p>
+        </div>
+        <div class="actions">
+          <button class="btn" onclick="copyCode('js-main-js')">Copy Full Code</button>
+          <button class="btn secondary" onclick="selectCode('js-main-js')">Select All Code</button>
+        </div>
+      </div>
+      <div class="howto"><strong>Create in VS Code:</strong> In the root folder, click &quot;New Folder&quot; and name it js. Right-click js → New File → main.js. Paste the code and press Ctrl + S.</div>
+      <div class="code-wrap">
+        <pre id="code-js-main-js"><code>   1  // ==========================================================================
+   2  // StageFitness Gym Website - EXTERNAL JAVASCRIPT (js/main.js)
+   3  // CSC 114 | Josephine Wanjiru - COM/B/10267/26
+   4  // Loaded at the end of &lt;body&gt; on all four pages (Step 26).
+   5  // Each block checks that its element exists first so one file serves all pages.
+   6  // ==========================================================================
+   7  
+   8  // ---------- STEP 26 | 1. Put the current year in the footer (all pages) ----------
+   9  const yearSpan = document.getElementById(&quot;year&quot;);
+  10  
+  11  if (yearSpan) {
+  12    yearSpan.textContent = new Date().getFullYear();
+  13  }
+  14  
+  15  // ---------- STEP 27 | 2. Mobile menu: show/hide the links (all pages) ----------
+  16  const menuButton = document.getElementById(&quot;menu-toggle&quot;);
+  17  const navLinks = document.getElementById(&quot;nav-links&quot;);
+  18  
+  19  if (menuButton &amp;&amp; navLinks) {
+  20    menuButton.addEventListener(&quot;click&quot;, function () {
+  21      navLinks.classList.toggle(&quot;open&quot;);
+  22      const isOpen = navLinks.classList.contains(&quot;open&quot;);
+  23      menuButton.setAttribute(&quot;aria-expanded&quot;, isOpen);
+  24    });
+  25  }
+  26  
+  27  // ---------- STEP 28 | 3. Greeting that depends on the time of day (Home page only) ----------
+  28  const greeting = document.getElementById(&quot;greeting&quot;);
+  29  
+  30  if (greeting) {
+  31    const hour = new Date().getHours();   // 0 to 23
+  32    let message;
+  33  
+  34    if (hour &lt; 12) {
+  35      message = &quot;Good morning&quot;;
+  36    } else if (hour &lt; 17) {
+  37      message = &quot;Good afternoon&quot;;
+  38    } else {
+  39      message = &quot;Good evening&quot;;
+  40    }
+  41  
+  42    greeting.textContent = message + &quot;, Comrade! Ready to train?&quot;;
+  43  }
+  44  
+  45  // ---------- STEP 29 | 4. Membership form: show a thank-you message (Membership page only) ----------
+  46  const joinForm = document.getElementById(&quot;join-form&quot;);
+  47  
+  48  if (joinForm) {
+  49    joinForm.addEventListener(&quot;submit&quot;, function (event) {
+  50      // The browser has already checked the &quot;required&quot;, &quot;type&quot; and &quot;pattern&quot; rules.
+  51      event.preventDefault();   // stop the page from reloading (we have no server yet)
+  52  
+  53      const name = document.getElementById(&quot;fullname&quot;).value;
+  54      const plan = joinForm.querySelector(&#x27;input[name=&quot;plan&quot;]:checked&#x27;).value;
+  55      const formMessage = document.getElementById(&quot;form-message&quot;);
+  56  
+  57      formMessage.textContent = &quot;Thank you, &quot; + name + &quot;! Your &quot; + plan +
+  58        &quot; membership request has been received. Visit the front desk with your ID to activate it.&quot;;
+  59      formMessage.hidden = false;   // make the message visible
+  60  
+  61      joinForm.reset();             // empty the form
+  62    });
+  63  }</code></pre>
+      </div>
+      <div class="test-box">
+        <h3>✔ Test in your browser after saving <code>js/main.js</code></h3>
+        <ul><li>Press F12 → Console tab on Home, Classes and Membership: there must be no red errors.</li><li>Set the browser to iPhone 12 (F12 → Ctrl+Shift+M) and click ☰ Menu: links drop down; click again to hide them.</li><li>Refresh Home at different times (or check your clock): before 12:00 = Good morning; 12:00–16:59 = Good afternoon; 17:00+ = Good evening.</li><li>Submit a valid Membership form again: page does NOT reload; green message reads &quot;Thank you, &lt;name&gt;! Your &lt;plan&gt; membership request has been received...&quot;</li></ul>
+      </div>
+    </section>
+    <section id="bmi-html" class="panel">
+      <div class="file-head">
+        <div>
+          <h2>bmi.html <span class="badge">263 lines</span></h2>
+          <p class="steps">Steps 31–33 (Part G: shared layout + INTERNAL CSS &lt;style&gt; + INTERNAL JS &lt;script&gt; + inline onclick=&quot;clearResult()&quot;)</p>
+        </div>
+        <div class="actions">
+          <button class="btn" onclick="copyCode('bmi-html')">Copy Full Code</button>
+          <button class="btn secondary" onclick="selectCode('bmi-html')">Select All Code</button>
+        </div>
+      </div>
+      <div class="howto"><strong>Create in VS Code:</strong> Click &quot;New File&quot; in the root folder, name it bmi.html, paste the code and press Ctrl + S.</div>
+      <div class="code-wrap">
+        <pre id="code-bmi-html"><code>   1  &lt;!DOCTYPE html&gt;
+   2  &lt;html lang=&quot;en&quot;&gt;
+   3  &lt;head&gt;
+   4    &lt;meta charset=&quot;UTF-8&quot;&gt;
+   5    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+   6    &lt;meta name=&quot;description&quot; content=&quot;Calculate your Body Mass Index (BMI) with the StageFitness BMI calculator at Moi University Main Campus.&quot;&gt;
+   7    &lt;title&gt;StageFitness | BMI Calculator&lt;/title&gt;
+   8  
+   9    &lt;!-- STEP 31 | EXTERNAL CSS: shared site styles from css/style.css (Part G) --&gt;
+  10    &lt;link rel=&quot;stylesheet&quot; href=&quot;css/style.css&quot;&gt;
+  11  
+  12    &lt;!-- STEP 32 | INTERNAL CSS: styles that ONLY this BMI page needs (comes after &lt;link&gt;) --&gt;
+  13    &lt;style&gt;
+  14      .bmi-layout {
+  15        display: flex;
+  16        flex-wrap: wrap;
+  17        gap: 2rem;
+  18        align-items: flex-start;
+  19      }
+  20  
+  21      .bmi-card {
+  22        flex: 1 1 320px;
+  23        background-color: white;
+  24        padding: 1.5rem;
+  25        border-radius: var(--radius);
+  26        border-top: 6px solid var(--primary);
+  27        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  28      }
+  29  
+  30      .bmi-info {
+  31        flex: 1 1 320px;
+  32      }
+  33  
+  34      .formula {
+  35        font-size: 1.2rem;
+  36        font-weight: bold;
+  37        text-align: center;
+  38        background-color: white;
+  39        padding: 0.8rem;
+  40        border-radius: var(--radius);
+  41      }
+  42  
+  43      /* The result box changes colour depending on the category */
+  44      .result {
+  45        margin-top: 1.2rem;
+  46        padding: 1rem;
+  47        border-radius: var(--radius);
+  48        font-size: 1.15rem;
+  49        background-color: var(--light);
+  50      }
+  51      .result.under  { background-color: #dbeafe; color: #1e3a8a; }
+  52      .result.normal { background-color: #dcfce7; color: #14532d; }
+  53      .result.over   { background-color: #fef3c7; color: #78350f; }
+  54      .result.obese  { background-color: #fee2e2; color: #7f1d1d; }
+  55      .result.error  { background-color: #fee2e2; color: #7f1d1d; }
+  56  
+  57      /* JavaScript adds the class &quot;highlight&quot; to the matching table row */
+  58      .bmi-table tr.highlight td {
+  59        background-color: var(--primary);
+  60        color: white;
+  61        font-weight: bold;
+  62      }
+  63    &lt;/style&gt;
+  64  &lt;/head&gt;
+  65  &lt;body&gt;
+  66    &lt;!-- ============================================================
+  67       STEP 31 | SHARED HEADER &amp; NAV (active link moved to BMI Calculator)
+  68       ============================================================ --&gt;
+  69    &lt;header class=&quot;site-header&quot;&gt;
+  70      &lt;div class=&quot;container header-inner&quot;&gt;
+  71        &lt;a href=&quot;index.html&quot; class=&quot;logo&quot;&gt;Stage&lt;span&gt;Fitness&lt;/span&gt;&lt;/a&gt;
+  72  
+  73        &lt;button type=&quot;button&quot; id=&quot;menu-toggle&quot; class=&quot;menu-toggle&quot; aria-expanded=&quot;false&quot;&gt;&amp;#9776; Menu&lt;/button&gt;
+  74  
+  75        &lt;nav class=&quot;main-nav&quot; aria-label=&quot;Main navigation&quot;&gt;
+  76          &lt;ul id=&quot;nav-links&quot; class=&quot;nav-links&quot;&gt;
+  77            &lt;li&gt;&lt;a href=&quot;index.html&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+  78            &lt;li&gt;&lt;a href=&quot;classes.html&quot;&gt;Classes&lt;/a&gt;&lt;/li&gt;
+  79            &lt;li&gt;&lt;a href=&quot;membership.html&quot;&gt;Membership&lt;/a&gt;&lt;/li&gt;
+  80            &lt;li&gt;&lt;a href=&quot;bmi.html&quot; class=&quot;active&quot; aria-current=&quot;page&quot;&gt;BMI Calculator&lt;/a&gt;&lt;/li&gt;
+  81          &lt;/ul&gt;
+  82        &lt;/nav&gt;
+  83      &lt;/div&gt;
+  84    &lt;/header&gt;
+  85  
+  86    &lt;!-- ============================================================
+  87       STEP 31 | MAIN CONTENT: CALCULATOR FORM + WHO BMI TABLE (Part G)
+  88       ============================================================ --&gt;
+  89    &lt;main&gt;
+  90  
+  91      &lt;section class=&quot;page-banner&quot;&gt;
+  92        &lt;div class=&quot;container&quot;&gt;
+  93          &lt;h1&gt;BMI Calculator&lt;/h1&gt;
+  94          &lt;p&gt;Find out your Body Mass Index in seconds.&lt;/p&gt;
+  95        &lt;/div&gt;
+  96      &lt;/section&gt;
+  97  
+  98      &lt;section class=&quot;container section bmi-layout&quot;&gt;
+  99  
+ 100        &lt;!-- The calculator --&gt;
+ 101        &lt;div class=&quot;bmi-card&quot;&gt;
+ 102          &lt;h2&gt;Calculate your BMI&lt;/h2&gt;
+ 103          &lt;form id=&quot;bmi-form&quot;&gt;
+ 104            &lt;label for=&quot;weight&quot;&gt;Weight (kg)&lt;/label&gt;
+ 105            &lt;input type=&quot;number&quot; id=&quot;weight&quot; name=&quot;weight&quot; min=&quot;20&quot; max=&quot;300&quot; step=&quot;0.1&quot; placeholder=&quot;e.g. 65&quot; required&gt;
+ 106  
+ 107            &lt;label for=&quot;height&quot;&gt;Height (cm)&lt;/label&gt;
+ 108            &lt;input type=&quot;number&quot; id=&quot;height&quot; name=&quot;height&quot; min=&quot;100&quot; max=&quot;250&quot; step=&quot;0.1&quot; placeholder=&quot;e.g. 170&quot; required&gt;
+ 109  
+ 110            &lt;div class=&quot;form-buttons&quot;&gt;
+ 111              &lt;button type=&quot;submit&quot; class=&quot;btn&quot;&gt;Calculate BMI&lt;/button&gt;
+ 112              &lt;!-- STEP 31 | INLINE JAVASCRIPT: onclick calls clearResult() defined below --&gt;
+ 113              &lt;button type=&quot;reset&quot; class=&quot;btn btn-secondary&quot; onclick=&quot;clearResult()&quot;&gt;Clear&lt;/button&gt;
+ 114            &lt;/div&gt;
+ 115          &lt;/form&gt;
+ 116  
+ 117          &lt;p id=&quot;bmi-result&quot; class=&quot;result&quot; aria-live=&quot;polite&quot;&gt;Your result will appear here.&lt;/p&gt;
+ 118        &lt;/div&gt;
+ 119  
+ 120        &lt;!-- Explanation and category table --&gt;
+ 121        &lt;div class=&quot;bmi-info&quot;&gt;
+ 122          &lt;h2&gt;What is BMI?&lt;/h2&gt;
+ 123          &lt;p&gt;Body Mass Index (BMI) compares your weight with your height. It is a quick way to check
+ 124             whether your weight is in a healthy range for your height.&lt;/p&gt;
+ 125          &lt;p class=&quot;formula&quot;&gt;BMI = weight (kg) &amp;divide; height (m)&lt;sup&gt;2&lt;/sup&gt;&lt;/p&gt;
+ 126  
+ 127          &lt;table class=&quot;bmi-table&quot;&gt;
+ 128            &lt;caption&gt;BMI categories for adults (World Health Organization)&lt;/caption&gt;
+ 129            &lt;thead&gt;
+ 130              &lt;tr&gt;
+ 131                &lt;th scope=&quot;col&quot;&gt;BMI range&lt;/th&gt;
+ 132                &lt;th scope=&quot;col&quot;&gt;Category&lt;/th&gt;
+ 133              &lt;/tr&gt;
+ 134            &lt;/thead&gt;
+ 135            &lt;tbody&gt;
+ 136              &lt;tr id=&quot;row-under&quot;&gt;
+ 137                &lt;td&gt;Below 18.5&lt;/td&gt;
+ 138                &lt;td&gt;Underweight&lt;/td&gt;
+ 139              &lt;/tr&gt;
+ 140              &lt;tr id=&quot;row-normal&quot;&gt;
+ 141                &lt;td&gt;18.5 - 24.9&lt;/td&gt;
+ 142                &lt;td&gt;Healthy weight&lt;/td&gt;
+ 143              &lt;/tr&gt;
+ 144              &lt;tr id=&quot;row-over&quot;&gt;
+ 145                &lt;td&gt;25.0 - 29.9&lt;/td&gt;
+ 146                &lt;td&gt;Overweight&lt;/td&gt;
+ 147              &lt;/tr&gt;
+ 148              &lt;tr id=&quot;row-obese&quot;&gt;
+ 149                &lt;td&gt;30.0 and above&lt;/td&gt;
+ 150                &lt;td&gt;Obese&lt;/td&gt;
+ 151              &lt;/tr&gt;
+ 152            &lt;/tbody&gt;
+ 153          &lt;/table&gt;
+ 154  
+ 155          &lt;p&gt;&lt;strong&gt;Note:&lt;/strong&gt; BMI is a quick screening tool, not a diagnosis. It cannot tell muscle
+ 156             from fat, so a muscular athlete may score as &quot;overweight&quot;. For personal advice, talk to a
+ 157             StageFitness trainer or the University Health Centre.&lt;/p&gt;
+ 158        &lt;/div&gt;
+ 159      &lt;/section&gt;
+ 160  
+ 161    &lt;/main&gt;
+ 162  
+ 163    &lt;!-- ============================================================
+ 164       STEP 31 | SHARED FOOTER (with Step 30 Back to top button)
+ 165       ============================================================ --&gt;
+ 166    &lt;footer class=&quot;site-footer&quot;&gt;
+ 167      &lt;div class=&quot;container footer-inner&quot;&gt;
+ 168        &lt;div&gt;
+ 169          &lt;h3&gt;StageFitness&lt;/h3&gt;
+ 170          &lt;address&gt;
+ 171            Next to the Students&#x27; Centre&lt;br&gt;
+ 172            Moi University Main Campus, Kesses&lt;br&gt;
+ 173            Phone: &lt;a href=&quot;tel:+254700000000&quot;&gt;0700 000 000&lt;/a&gt;&lt;br&gt;
+ 174            Email: &lt;a href=&quot;mailto:<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e79493868082818e93898294948a888ea7808a868e8bc984888a">[email&#160;protected]</a>&quot;&gt;<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="037077626466656a776d6670706e6c6a43646e626a6f2d606c6e">[email&#160;protected]</a>&lt;/a&gt;
+ 175          &lt;/address&gt;
+ 176        &lt;/div&gt;
+ 177        &lt;div&gt;
+ 178          &lt;!-- STEP 30 | INLINE JAVASCRIPT: smooth Back to top button (Part F) --&gt;
+ 179          &lt;button type=&quot;button&quot; class=&quot;top-btn&quot; onclick=&quot;window.scrollTo({ top: 0, behavior: &#x27;smooth&#x27; });&quot;&gt;Back to top &amp;uarr;&lt;/button&gt;
+ 180        &lt;/div&gt;
+ 181      &lt;/div&gt;
+ 182      &lt;p class=&quot;copyright&quot;&gt;&amp;copy; &lt;span id=&quot;year&quot;&gt;2026&lt;/span&gt; StageFitness, Moi University.&lt;/p&gt;
+ 183    &lt;/footer&gt;
+ 184  
+ 185    &lt;!-- STEP 31 | EXTERNAL JAVASCRIPT: shared js/main.js --&gt;
+ 186    &lt;script src=&quot;js/main.js&quot;&gt;&lt;/script&gt;
+ 187  
+ 188    &lt;!-- ============================================================
+ 189       STEP 33 | INTERNAL JAVASCRIPT: BMI calculator logic (Parts 1-3)
+ 190       ============================================================ --&gt;
+ 191    &lt;script&gt;
+ 192      // --- Step 33, Part 1 of 3: listen for the form submit event (button click OR Enter) ---
+ 193      // Run calculateBMI() when the form is submitted
+ 194      const bmiForm = document.getElementById(&quot;bmi-form&quot;);
+ 195  
+ 196      bmiForm.addEventListener(&quot;submit&quot;, function (event) {
+ 197        event.preventDefault();   // stop the browser from reloading the page
+ 198        calculateBMI();
+ 199      });
+ 200  
+ 201      // --- Step 33, Part 2 of 3: read input, validate, calculate, classify &amp; display ---
+ 202      function calculateBMI() {
+ 203        // 1. Read the values the user typed (input values are always text)
+ 204        const weight = parseFloat(document.getElementById(&quot;weight&quot;).value);
+ 205        const heightCm = parseFloat(document.getElementById(&quot;height&quot;).value);
+ 206        const result = document.getElementById(&quot;bmi-result&quot;);
+ 207  
+ 208        // 2. Check the input is sensible
+ 209        if (isNaN(weight) || isNaN(heightCm) || weight &lt;= 0 || heightCm &lt;= 0) {
+ 210          result.textContent = &quot;Please enter a valid weight and height.&quot;;
+ 211          result.className = &quot;result error&quot;;
+ 212          return;   // stop here
+ 213        }
+ 214  
+ 215        // 3. Calculate: change cm to metres, then divide weight by height squared
+ 216        const heightM = heightCm / 100;
+ 217        const bmi = weight / (heightM * heightM);
+ 218        const bmiRounded = Math.round(bmi * 10) / 10;   // one decimal place
+ 219  
+ 220        // 4. Decide the category
+ 221        let category;
+ 222        let level;
+ 223        if (bmiRounded &lt; 18.5) {
+ 224          category = &quot;Underweight&quot;;
+ 225          level = &quot;under&quot;;
+ 226        } else if (bmiRounded &lt; 25) {
+ 227          category = &quot;Healthy weight&quot;;
+ 228          level = &quot;normal&quot;;
+ 229        } else if (bmiRounded &lt; 30) {
+ 230          category = &quot;Overweight&quot;;
+ 231          level = &quot;over&quot;;
+ 232        } else {
+ 233          category = &quot;Obese&quot;;
+ 234          level = &quot;obese&quot;;
+ 235        }
+ 236  
+ 237        // 5. Show the result and highlight the matching table row
+ 238        result.innerHTML = &quot;Your BMI is &lt;strong&gt;&quot; + bmiRounded.toFixed(1) + &quot;&lt;/strong&gt; - &quot; + category + &quot;.&quot;;
+ 239        result.className = &quot;result &quot; + level;
+ 240  
+ 241        removeHighlights();
+ 242        document.getElementById(&quot;row-&quot; + level).classList.add(&quot;highlight&quot;);
+ 243      }
+ 244  
+ 245      // --- Step 33, Part 3 of 3: helper functions (removeHighlights &amp; clearResult) ---
+ 246      // Remove the &quot;highlight&quot; class from every row in the BMI table
+ 247      function removeHighlights() {
+ 248        const rows = document.querySelectorAll(&quot;.bmi-table tbody tr&quot;);
+ 249        rows.forEach(function (row) {
+ 250          row.classList.remove(&quot;highlight&quot;);
+ 251        });
+ 252      }
+ 253  
+ 254      // Called by the inline onclick on the Clear button
+ 255      function clearResult() {
+ 256        const result = document.getElementById(&quot;bmi-result&quot;);
+ 257        result.textContent = &quot;Your result will appear here.&quot;;
+ 258        result.className = &quot;result&quot;;
+ 259        removeHighlights();
+ 260      }
+ 261    &lt;/script&gt;
+ 262  &lt;/body&gt;
+ 263  &lt;/html&gt;</code></pre>
+      </div>
+      <div class="test-box">
+        <h3>✔ Test in your browser after saving <code>bmi.html</code></h3>
+        <ul><li>Open BMI Calculator from the menu — BMI Calculator is highlighted in orange.</li><li>Test 50 kg / 170 cm → &quot;Your BMI is 17.3 - Underweight.&quot; (blue box; Below 18.5 row turns orange).</li><li>Test 65 kg / 170 cm → &quot;Your BMI is 22.5 - Healthy weight.&quot; (green box; 18.5 - 24.9 row highlighted).</li><li>Test 80 kg / 170 cm → &quot;Your BMI is 27.7 - Overweight.&quot; (yellow box; 25.0 - 29.9 row highlighted).</li><li>Test 95 kg / 170 cm → &quot;Your BMI is 32.9 - Obese.&quot; (red box; 30.0 and above row highlighted).</li><li>Leave weight empty or enter 500 → browser blocks submit (required / max=&quot;300&quot;). Press Enter in Height → calculates.</li><li>Click Clear → boxes empty, message resets to &quot;Your result will appear here.&quot;, and no table row is highlighted.</li></ul>
+      </div>
+    </section>
+    <section id="answers-txt" class="panel">
+      <div class="file-head">
+        <div>
+          <h2>answers.txt <span class="badge">183 lines</span></h2>
+          <p class="steps">Review Questions (Page 58) — all 13 answers personalized for Josephine Wanjiru, COM/B/10267/26</p>
+        </div>
+        <div class="actions">
+          <button class="btn" onclick="copyCode('answers-txt')">Copy Full Code</button>
+          <button class="btn secondary" onclick="selectCode('answers-txt')">Select All Code</button>
+        </div>
+      </div>
+      <div class="howto"><strong>Create in VS Code:</strong> Click &quot;New File&quot; in the root folder, name it answers.txt, paste the text and press Ctrl + S.</div>
+      <div class="code-wrap">
+        <pre id="code-answers-txt"><code>   1  CSC 114 | INTRODUCTION TO WEB DEVELOPMENT
+   2  StageFitness Lab - Review Questions (answers.txt)
+   3  Student name: Josephine Wanjiru
+   4  Reg. No.: COM/B/10267/26
+   5  
+   6  ------------------------------------------------------------------------
+   7  1. Name the three ways of adding CSS to a page. Give one advantage and
+   8     one disadvantage of each.
+   9  ------------------------------------------------------------------------
+  10  a) External CSS (a separate .css file linked with &lt;link rel=&quot;stylesheet&quot;
+  11     href=&quot;css/style.css&quot;&gt;, used in css/style.css):
+  12     - Advantage: One file styles every page of the site, so a single edit
+  13       updates the whole website, and the browser caches the file after the
+  14       first page load.
+  15     - Disadvantage: Requires an extra HTTP request to fetch the separate
+  16       file (and a broken path affects all pages at once).
+  17  
+  18  b) Internal CSS (a &lt;style&gt; block inside the page&#x27;s &lt;head&gt;, used in
+  19     bmi.html):
+  20     - Advantage: Keeps page-specific rules (such as the BMI result colours)
+  21       inside the single page that needs them, with no extra file request.
+  22     - Disadvantage: Cannot be reused or cached across other pages; you
+  23       would have to copy the rules into every page that needs them.
+  24  
+  25  c) Inline CSS (a style=&quot;...&quot; attribute on a single element, used on the
+  26     offer banner and the &quot;Best value&quot; table cell):
+  27     - Advantage: Quick way to apply a one-off style to a single element
+  28       with the highest specificity.
+  29     - Disadvantage: Mixes presentation with HTML content and cannot be
+  30       reused, making site-wide maintenance tedious and error-prone.
+  31  
+  32  ------------------------------------------------------------------------
+  33  2. The offer banner on the Home page has an inline background colour,
+  34     and a rule in style.css also sets its background colour. Which one
+  35     wins, and why?
+  36  ------------------------------------------------------------------------
+  37  The inline style (style=&quot;background-color: #fff3cd; ...&quot;) wins, so the
+  38  banner stays pale yellow even when main &gt; p { background-color: lightblue; }
+  39  is added to style.css. Inline styles have higher priority (specificity
+  40  1,0,0,0) than any selector in an external stylesheet (id, class or element
+  41  selectors). Only an !important declaration in the stylesheet could override
+  42  a normal inline style.
+  43  
+  44  ------------------------------------------------------------------------
+  45  3. Why do we write ../images/hero.jpg in style.css but images/hero.jpg
+  46     in index.html?
+  47  ------------------------------------------------------------------------
+  48  Relative paths are resolved from the location of the file that contains
+  49  them.
+  50  - In index.html (in the project root folder), images/hero.jpg goes straight
+  51    into the images/ subfolder next to index.html.
+  52  - In css/style.css, URLs are relative to the CSS file, which is inside the
+  53    css/ folder. We must first write .. to go up one folder back to the
+  54    project root, then into images/hero.jpg.
+  55  
+  56  ------------------------------------------------------------------------
+  57  4. What is the difference between &lt;section&gt;, &lt;article&gt; and &lt;aside&gt;?
+  58     Give an example of each from the StageFitness site.
+  59  ------------------------------------------------------------------------
+  60  - &lt;section&gt;: Groups related content around a theme, normally with its own
+  61    heading. Example: the &quot;Popular classes&quot; section on index.html.
+  62  - &lt;article&gt;: A self-contained piece of content that makes complete sense
+  63    on its own, even if moved elsewhere. Example: each class card (&lt;article
+  64    class=&quot;card&quot;&gt; for HIIT, Group Fitness and Strength Training) and the
+  65    &quot;What our members say&quot; testimonials article.
+  66  - &lt;aside&gt;: Holds supplementary content that is related to, but separate
+  67    from, the main flow around it (like a sidebar or callout box). Example:
+  68    the &quot;Opening hours&quot; box (&lt;aside class=&quot;info-box&quot;&gt;) beside the
+  69    testimonials.
+  70  
+  71  ------------------------------------------------------------------------
+  72  5. In the timetable, why does the 6:00 PM row have only five &lt;td&gt; cells
+  73     when the 6:00 AM row has six?
+  74  ------------------------------------------------------------------------
+  75  In the 5:00 - 6:00 PM row, Wednesday&#x27;s &quot;Strength Clinic (2 hours)&quot; cell
+  76  has rowspan=&quot;2&quot;, so that single cell stretches down to occupy Wednesday in
+  77  the 6:00 - 7:00 PM row as well. Because Wednesday is already filled by the
+  78  spanned cell above, the 6:00 PM row only needs 5 &lt;td&gt; cells (Mon, Tue, Thu,
+  79  Fri, Sat) plus its 1 &lt;th&gt; time cell: 1 + 5 + 1 spanned cell = 7 columns.
+  80  
+  81  ------------------------------------------------------------------------
+  82  6. What is the difference between an id and a class? Which one did we
+  83     use for menu-toggle, and why?
+  84  ------------------------------------------------------------------------
+  85  - An id must be unique within a page (only one element may have that id).
+  86    It is selected with #id in CSS and document.getElementById() in JS.
+  87  - A class can be shared by any number of elements on the same or different
+  88    pages. It is selected with .class in CSS.
+  89  
+  90  For the menu button we used BOTH: id=&quot;menu-toggle&quot; class=&quot;menu-toggle&quot;.
+  91  - We used the id=&quot;menu-toggle&quot; so JavaScript can uniquely find that single
+  92    button with document.getElementById(&quot;menu-toggle&quot;) and attach its click
+  93    listener (there is only one menu button per page).
+  94  - We also gave it class=&quot;menu-toggle&quot; so CSS can style its appearance.
+  95  
+  96  ------------------------------------------------------------------------
+  97  7. Why must the for attribute of a &lt;label&gt; match the id of its input?
+  98     Name two benefits.
+  99  ------------------------------------------------------------------------
+ 100  The matching for and id programmatically associate the label with its form
+ 101  control.
+ 102  1. Accessibility: screen readers read the label text aloud when the user
+ 103     focuses on the input, so blind users know what to enter.
+ 104  2. Usability: clicking or tapping the label moves the cursor into the text
+ 105     box (or toggles the checkbox/radio button), giving a larger click/tap
+ 106     target, especially helpful on phones.
+ 107  
+ 108  ------------------------------------------------------------------------
+ 109  8. All three radio buttons in the form have name=&quot;plan&quot;. What would
+ 110     happen if each had a different name?
+ 111  ------------------------------------------------------------------------
+ 112  Radio buttons are grouped by sharing the same name attribute. If each had
+ 113  a different name, the browser would treat them as three independent radio
+ 114  buttons: the user could select Daily, Monthly AND Semester all at the same
+ 115  time instead of being forced to pick only one. In addition, required would
+ 116  apply to each one separately, and our JavaScript selector
+ 117  input[name=&quot;plan&quot;]:checked would return null whenever a differently named
+ 118  option was chosen, causing an error.
+ 119  
+ 120  ------------------------------------------------------------------------
+ 121  9. Why do we load main.js at the end of the &lt;body&gt; and not in the &lt;head&gt;?
+ 122     What attribute would let us load it in the head safely?
+ 123  ------------------------------------------------------------------------
+ 124  The browser parses HTML from top to bottom and runs a normal &lt;script&gt;
+ 125  immediately when it reaches it. Placing main.js at the end of &lt;body&gt;
+ 126  ensures all the HTML elements above already exist in the DOM before the
+ 127  script calls getElementById(), and it avoids blocking the visible page
+ 128  from rendering. In the &lt;head&gt;, a normal script would run before #year or
+ 129  #menu-toggle existed, so getElementById would return null.
+ 130  The defer attribute (&lt;script src=&quot;js/main.js&quot; defer&gt;&lt;/script&gt;) lets us
+ 131  place it in the &lt;head&gt; safely: the file downloads in parallel with HTML
+ 132  parsing and only executes after the whole document has been parsed.
+ 133  
+ 134  ------------------------------------------------------------------------
+ 135  10. Why does main.js check if (greeting) before changing the greeting?
+ 136  ------------------------------------------------------------------------
+ 137  main.js is loaded on all four pages, but &lt;p id=&quot;greeting&quot;&gt; only exists on
+ 138  the Home page (index.html). On Classes, Membership and BMI,
+ 139  document.getElementById(&quot;greeting&quot;) returns null. Without the if (greeting)
+ 140  check, trying to set greeting.textContent on null would throw a TypeError
+ 141  (&quot;Cannot set properties of null&quot;) in the console. The check safely skips
+ 142  that code on pages that do not have the element.
+ 143  
+ 144  ------------------------------------------------------------------------
+ 145  11. In calculateBMI(), why do we need parseFloat()? What is NaN?
+ 146  ------------------------------------------------------------------------
+ 147  - The .value of an HTML input is always a string, even for type=&quot;number&quot;
+ 148    (e.g. &quot;65.5&quot;). parseFloat() converts that text into a decimal
+ 149    (floating-point) number so we can perform accurate mathematical division
+ 150    for the BMI formula.
+ 151  - NaN stands for &quot;Not-a-Number&quot;. It is the special numeric value returned
+ 152    when text cannot be converted into a valid number (for example an empty
+ 153    string or letters). We check isNaN(weight) || isNaN(heightCm) so we can
+ 154    show an error message instead of displaying &quot;Your BMI is NaN&quot;.
+ 155  
+ 156  ------------------------------------------------------------------------
+ 157  12. What does event.preventDefault() do in the form and BMI scripts?
+ 158      What happens if you remove it?
+ 159  ------------------------------------------------------------------------
+ 160  event.preventDefault() cancels the browser&#x27;s built-in default behaviour
+ 161  for the form&#x27;s submit event, which is to send the form data to the action
+ 162  URL and load/reload the page. If we removed it, clicking Submit/Calculate
+ 163  (or pressing Enter) would immediately reload the page, clearing the DOM
+ 164  and wiping out our JavaScript-generated thank-you message and BMI result/
+ 165  row highlight before the user could read them (on bmi.html it would also
+ 166  append the form values as a query string to the URL).
+ 167  
+ 168  ------------------------------------------------------------------------
+ 169  13. Explain in your own words what navLinks.classList.toggle(&quot;open&quot;)
+ 170      does, and how the CSS uses the result.
+ 171  ------------------------------------------------------------------------
+ 172  navLinks.classList.toggle(&quot;open&quot;) acts like a light switch on the class
+ 173  list of the &lt;ul id=&quot;nav-links&quot;&gt; element: if the class &quot;open&quot; is missing,
+ 174  it adds it; if &quot;open&quot; is already there, it removes it. Each click on the
+ 175  Menu button therefore flips the menu between open and closed.
+ 176  CSS then decides what that state looks like on small screens (inside
+ 177  @media (max-width: 700px)):
+ 178  - .nav-links { display: none; } hides the menu by default.
+ 179  - .nav-links.open { display: flex; } matches the list only when it has BOTH
+ 180    classes (nav-links and open). Because two class selectors have higher
+ 181    specificity than one, the list becomes visible as a vertical flex column
+ 182    whenever JavaScript adds &quot;open&quot;, and hides again when it is removed.
+ 183  JavaScript manages the state, while CSS handles the presentation.</code></pre>
+      </div>
+      <div class="test-box">
+        <h3>✔ Test in your browser after saving <code>answers.txt</code></h3>
+        <ul><li>Read all 13 answers in your own words so you can explain them if your lecturer asks.</li><li>Confirm your folder has: 4 .html files, answers.txt, css/style.css, js/main.js, and images/ with all 7 .jpg photos.</li></ul>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="toast"></div>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  const rawCode = {"index-html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"StageFitness - the student gym at Moi University Main Campus.\">\n  <title>StageFitness | Home<\/title>\n\n  <!-- STEP 9  | EXTERNAL CSS: link the shared stylesheet css/style.css (Part C) -->\n  <link rel=\"stylesheet\" href=\"css/style.css\">\n<\/head>\n<body>\n  <!-- ============================================================\n     STEP 3 | HEADER & NAVIGATION MENU (Part B)\n     ============================================================ -->\n  <header class=\"site-header\">\n    <div class=\"container header-inner\">\n      <a href=\"index.html\" class=\"logo\">Stage<span>Fitness<\/span><\/a>\n\n      <button type=\"button\" id=\"menu-toggle\" class=\"menu-toggle\" aria-expanded=\"false\">&#9776; Menu<\/button>\n\n      <nav class=\"main-nav\" aria-label=\"Main navigation\">\n        <ul id=\"nav-links\" class=\"nav-links\">\n          <li><a href=\"index.html\" class=\"active\" aria-current=\"page\">Home<\/a><\/li>\n          <li><a href=\"classes.html\">Classes<\/a><\/li>\n          <li><a href=\"membership.html\">Membership<\/a><\/li>\n          <li><a href=\"bmi.html\">BMI Calculator<\/a><\/li>\n        <\/ul>\n      <\/nav>\n    <\/div>\n  <\/header>\n\n  <!-- ============================================================\n     STEP 4 | OPEN <main> + HERO WELCOME SECTION (Part B)\n     ============================================================ -->\n  <main>\n\n        <section class=\"hero\">\n      <p id=\"greeting\" class=\"greeting\">Welcome, Comrade!<\/p>\n      <h1>Train Hard. Study Smart.<\/h1>\n      <p>The student-friendly gym right here at Moi University Main Campus.<\/p>\n      <a href=\"membership.html\" class=\"btn\">Join Today<\/a>\n    <\/section>\n\n    <!-- STEP 15 | INLINE CSS: one-off semester offer banner (Part C) -->\n    <p style=\"background-color: #fff3cd; color: #7a5b00; text-align: center; padding: 0.8rem; margin: 0; font-weight: bold;\">\n      New semester offer: your first week is FREE if you are a first-year student. Bring your admission letter!\n    <\/p>\n\n    <!-- STEP 5  | \"Why train at StageFitness?\": unordered list + figure (Part B) -->\n    <section class=\"container section\">\n      <h2>Why train at StageFitness?<\/h2>\n      <div class=\"two-col\">\n        <div>\n          <p>StageFitness is a modern, affordable gym built for busy university students and staff.\n             Whether you want to lose weight, build muscle or simply beat exam stress, we have a plan for you.<\/p>\n          <ul class=\"tick-list\">\n            <li>Only a 5-minute walk from the hostels<\/li>\n            <li>Student prices from <strong>KSh 100<\/strong> a day<\/li>\n            <li>Qualified trainers, many of them Sports Science students<\/li>\n            <li>Early-morning and evening sessions that fit around lectures<\/li>\n            <li>Clean showers and secure lockers<\/li>\n          <\/ul>\n        <\/div>\n        <figure>\n          <img src=\"images/gym-floor.jpg\" alt=\"Bright gym floor with exercise bikes and weight machines\">\n          <figcaption>Our main training floor<\/figcaption>\n        <\/figure>\n      <\/div>\n    <\/section>\n\n    <!-- STEP 6  | \"Popular classes\": three <article> cards (Part B) -->\n    <section class=\"container section\">\n      <h2>Popular classes<\/h2>\n      <div class=\"card-grid\">\n        <article class=\"card\">\n          <img src=\"images/hiit.jpg\" alt=\"Athlete training with heavy battle ropes\">\n          <div class=\"card-body\">\n            <h3>HIIT<\/h3>\n            <p>High-Intensity Interval Training: short bursts of hard work followed by short rests. Burns calories fast.<\/p>\n          <\/div>\n        <\/article>\n        <article class=\"card\">\n          <img src=\"images/group-class.jpg\" alt=\"Group of women doing floor exercises on mats\">\n          <div class=\"card-body\">\n            <h3>Group Fitness<\/h3>\n            <p>Zumba, aerobics and yoga classes led by friendly instructors. Train with your friends!<\/p>\n          <\/div>\n        <\/article>\n        <article class=\"card\">\n          <img src=\"images/strength.jpg\" alt=\"Close-up of a person lifting a loaded barbell\">\n          <div class=\"card-body\">\n            <h3>Strength Training<\/h3>\n            <p>Learn safe lifting technique with free weights and machines. Beginners welcome.<\/p>\n          <\/div>\n        <\/article>\n      <\/div>\n      <p><a href=\"classes.html\">See the full weekly timetable &rarr;<\/a><\/p>\n    <\/section>\n\n    <!-- STEP 7  | Testimonials (<article>) + Opening hours (<aside>), then close <\/main> (Part B) -->\n    <section class=\"container section two-col\">\n      <article>\n        <h2>What our members say<\/h2>\n        <blockquote>\n          <p>\"I used to get tired walking up to the library. After one semester of HIIT at StageFitness, I jog there!\"<\/p>\n        <\/blockquote>\n        <p class=\"quote-author\">- Wanjiru, 2nd year, School of Information Sciences<\/p>\n        <blockquote>\n          <p>\"The trainers are patient with beginners. The student price fits my HELB budget.\"<\/p>\n        <\/blockquote>\n        <p class=\"quote-author\">- Kiprop, 3rd year, School of Engineering<\/p>\n      <\/article>\n\n      <aside class=\"info-box\">\n        <h2>Opening hours<\/h2>\n        <ul class=\"hours\">\n          <li>Mon - Fri: <time datetime=\"05:30\">5:30 AM<\/time> - <time datetime=\"21:30\">9:30 PM<\/time><\/li>\n          <li>Saturday: <time datetime=\"06:00\">6:00 AM<\/time> - <time datetime=\"18:00\">6:00 PM<\/time><\/li>\n          <li>Sunday: <time datetime=\"14:00\">2:00 PM<\/time> - <time datetime=\"18:00\">6:00 PM<\/time><\/li>\n        <\/ul>\n        <p>Closed on public holidays.<\/p>\n      <\/aside>\n    <\/section>\n\n  <\/main>\n\n  <!-- ============================================================\n     STEP 8 | FOOTER WITH <address> AND COPYRIGHT YEAR (Part B)\n     ============================================================ -->\n  <footer class=\"site-footer\">\n    <div class=\"container footer-inner\">\n      <div>\n        <h3>StageFitness<\/h3>\n        <address>\n          Next to the Students' Centre<br>\n          Moi University Main Campus, Kesses<br>\n          Phone: <a href=\"tel:+254700000000\">0700 000 000<\/a><br>\n          Email: <a href=\"mailto:stagefitnessmoi@gmail.com\">stagefitnessmoi@gmail.com<\/a>\n        <\/address>\n      <\/div>\n      <div>\n        <!-- STEP 30 | INLINE JAVASCRIPT: smooth Back to top button (Part F) -->\n        <button type=\"button\" class=\"top-btn\" onclick=\"window.scrollTo({ top: 0, behavior: 'smooth' });\">Back to top &uarr;<\/button>\n      <\/div>\n    <\/div>\n    <p class=\"copyright\">&copy; <span id=\"year\">2026<\/span> StageFitness, Moi University.<\/p>\n  <\/footer>\n\n  <!-- STEP 26 | EXTERNAL JAVASCRIPT: load js/main.js at the end of <body> (Part F) -->\n  <script src=\"js/main.js\"><\/script>\n<\/body>\n<\/html>", "css-style-css": "/* ==========================================================================\n   StageFitness Gym Website - EXTERNAL STYLESHEET (css/style.css)\n   CSC 114 | Josephine Wanjiru - COM/B/10267/26\n\n   TABLE OF CONTENTS (in the order you typed them in VS Code):\n     Step 10 -> 1. Colour palette & 2. Base styles\n     Step 11 -> 3. Header and navigation\n     Step 12 -> 4. Hero, page banner and buttons\n     Step 13 -> 5. Sections, layout and cards (Flexbox)\n     Step 14 -> 6. Testimonials, info box and footer\n     Step 18 -> 7. Tables\n     Step 19 -> 8. Lists on the Classes page\n     Step 21 -> 9. FAQ (details and summary)\n     Step 25 -> 10. Forms\n     Step 27 -> 11. Responsive design (@media max-width: 700px)\n   Tip in VS Code: press Ctrl+F and type \"STEP\" to jump between sections.\n   ========================================================================== */\n\n/* ---------- STEP 10 | 1. Colour palette (CSS variables) ---------- */\n:root {\n  --primary: #ff5a1f;        /* energetic orange */\n  --primary-dark: #c2410c;   /* darker orange for links and hover */\n  --dark: #1b1e23;           /* charcoal for header and footer */\n  --light: #f5f6f8;          /* light grey page background */\n  --text: #2b2b2b;           /* main text colour */\n  --accent: #2bb673;         /* green for success messages */\n  --radius: 8px;             /* rounded corners */\n}\n\n/* ---------- STEP 10 | 2. Base styles ---------- */\n* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  font-family: \"Segoe UI\", Arial, sans-serif;\n  line-height: 1.6;\n  color: var(--text);\n  background-color: var(--light);\n}\n\nimg {\n  max-width: 100%;\n  height: auto;\n  display: block;\n}\n\nh1, h2, h3 {\n  line-height: 1.2;\n  color: var(--dark);\n}\n\na {\n  color: var(--primary-dark);\n}\n\nbutton {\n  font-family: inherit;        /* buttons do not inherit the font by default */\n}\n\n.container {\n  width: 90%;\n  max-width: 1100px;\n  margin: 0 auto;\n}\n\n/* ---------- STEP 11 | 3. Header and navigation ---------- */\n.site-header {\n  background-color: var(--dark);\n  position: sticky;\n  top: 0;\n  z-index: 10;\n}\n\n.header-inner {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  flex-wrap: wrap;\n  padding: 0.8rem 0;\n}\n\n.logo {\n  color: white;\n  font-size: 1.6rem;\n  font-weight: bold;\n  text-decoration: none;\n}\n\n.logo span {\n  color: var(--primary);\n}\n\n.nav-links {\n  list-style: none;\n  display: flex;\n  gap: 1.5rem;\n  margin: 0;\n  padding: 0;\n}\n\n.nav-links a {\n  color: white;\n  text-decoration: none;\n  padding: 0.3rem 0;\n  border-bottom: 3px solid transparent;\n}\n\n.nav-links a:hover,\n.nav-links a.active {\n  color: var(--primary);\n  border-bottom-color: var(--primary);\n}\n\n.menu-toggle {\n  display: none;               /* hidden on big screens */\n  background: none;\n  border: 2px solid white;\n  color: white;\n  font-size: 1rem;\n  padding: 0.3rem 0.7rem;\n  border-radius: 4px;\n  cursor: pointer;\n}\n\n/* ---------- STEP 12 | 4. Hero, page banner and buttons ---------- */\n.hero {\n  background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),\n                    url(\"../images/hero.jpg\");\n  background-color: var(--dark);\n  background-size: cover;\n  background-position: center;\n  color: white;\n  text-align: center;\n  padding: 6rem 1rem;\n}\n\n.hero h1 {\n  color: white;\n  font-size: 2.8rem;\n  margin: 0.3rem 0 1rem;\n}\n\n.greeting {\n  color: var(--primary);\n  font-weight: bold;\n  text-transform: uppercase;\n  letter-spacing: 2px;\n}\n\n.page-banner {\n  background-color: var(--dark);\n  color: white;\n  padding: 2.5rem 0;\n  border-bottom: 5px solid var(--primary);\n}\n\n.page-banner h1 {\n  color: white;\n  margin: 0;\n}\n\n.btn {\n  display: inline-block;\n  background-color: var(--primary);\n  color: white;\n  border: none;\n  padding: 0.8rem 1.6rem;\n  border-radius: var(--radius);\n  font-size: 1rem;\n  font-weight: bold;\n  text-decoration: none;\n  cursor: pointer;\n}\n\n.btn:hover {\n  background-color: var(--primary-dark);\n}\n\n.btn-secondary {\n  background-color: #6b7280;\n}\n\n/* ---------- STEP 13 | 5. Sections, layout and cards (Flexbox) ---------- */\n.section {\n  padding: 2.5rem 0;\n}\n\n.two-col {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 2rem;\n}\n\n.two-col > * {\n  flex: 1 1 300px;             /* grow, shrink, start at 300px wide */\n}\n\nfigure {\n  margin: 0;\n}\n\nfigure img {\n  border-radius: var(--radius);\n}\n\nfigcaption {\n  font-style: italic;\n  font-size: 0.9rem;\n  text-align: center;\n  padding-top: 0.4rem;\n}\n\n.tick-list {\n  list-style: none;\n  padding-left: 0;\n}\n\n.tick-list li::before {\n  content: \"\\2714  \";          /* a tick symbol */\n  color: var(--accent);\n  font-weight: bold;\n}\n\n.card-grid {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 1.5rem;\n}\n\n.card {\n  flex: 1 1 250px;\n  background-color: white;\n  border-radius: var(--radius);\n  overflow: hidden;\n  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);\n}\n\n.card img {\n  height: 180px;\n  width: 100%;\n  object-fit: cover;\n}\n\n.card-body {\n  padding: 1rem 1.2rem;\n}\n\n/* ---------- STEP 14 | 6. Testimonials, info box and footer ---------- */\nblockquote {\n  margin: 1rem 0 0;\n  padding: 0.5rem 1rem;\n  border-left: 5px solid var(--primary);\n  background-color: white;\n  font-style: italic;\n}\n\n.quote-author {\n  margin-top: 0.3rem;\n  font-size: 0.9rem;\n  color: #555;\n}\n\n.info-box {\n  background-color: white;\n  padding: 1rem 1.5rem;\n  border-radius: var(--radius);\n  border-top: 6px solid var(--primary);\n}\n\n.hours {\n  padding-left: 1.2rem;\n}\n\n.site-footer {\n  background-color: var(--dark);\n  color: #cccccc;\n  padding: 2rem 0 1rem;\n  margin-top: 2rem;\n}\n\n.site-footer h3 {\n  color: white;\n}\n\n.site-footer a {\n  color: var(--primary);\n}\n\n.footer-inner {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: space-between;\n  align-items: center;\n  gap: 1.5rem;\n}\n\naddress {\n  font-style: normal;\n}\n\n.top-btn {\n  background-color: transparent;\n  color: white;\n  border: 2px solid var(--primary);\n  padding: 0.6rem 1.2rem;\n  border-radius: var(--radius);\n  cursor: pointer;\n}\n\n.top-btn:hover {\n  background-color: var(--primary);\n}\n\n.copyright {\n  text-align: center;\n  font-size: 0.9rem;\n  border-top: 1px solid #444444;\n  margin-top: 1.5rem;\n  padding-top: 1rem;\n}\n\n/* ---------- STEP 18 | 7. Tables ---------- */\n.table-wrap {\n  overflow-x: auto;            /* scroll sideways on small screens */\n}\n\ntable {\n  width: 100%;\n  border-collapse: collapse;\n  background-color: white;\n  margin-bottom: 1.5rem;\n}\n\ncaption {\n  font-weight: bold;\n  text-align: left;\n  padding: 0.5rem 0;\n}\n\nth,\ntd {\n  border: 1px solid #dddddd;\n  padding: 0.6rem;\n  text-align: center;\n}\n\nthead th {\n  background-color: var(--dark);\n  color: white;\n}\n\ntbody th {\n  background-color: #ffe9df;\n}\n\ntbody tr:nth-child(even) {\n  background-color: #f9f9f9;\n}\n\ntbody tr:hover {\n  background-color: #fff3cd;\n}\n\ntfoot td {\n  font-style: italic;\n  background-color: #eeeeee;\n}\n\n/* ---------- STEP 19 | 8. Lists on the Classes page ---------- */\n.class-list dt {\n  font-weight: bold;\n  color: var(--primary-dark);\n  margin-top: 0.8rem;\n}\n\n.class-list dd {\n  margin-left: 1rem;\n}\n\n/* ---------- STEP 21 | 9. FAQ (details and summary) ---------- */\ndetails {\n  background-color: white;\n  border-radius: var(--radius);\n  padding: 0.8rem 1rem;\n  margin-bottom: 0.6rem;\n}\n\nsummary {\n  font-weight: bold;\n  cursor: pointer;\n}\n\n/* ---------- STEP 25 | 10. Forms ---------- */\nform {\n  background-color: white;\n  padding: 1.5rem;\n  border-radius: var(--radius);\n}\n\nfieldset {\n  border: 1px solid #dddddd;\n  border-radius: var(--radius);\n  padding: 1rem 1.2rem;\n  margin: 0 0 1.2rem;\n}\n\nlegend {\n  font-weight: bold;\n  color: var(--primary-dark);\n  padding: 0 0.4rem;\n}\n\nlabel {\n  display: block;\n  font-weight: 600;\n  margin: 0.8rem 0 0.3rem;\n}\n\ninput[type=\"text\"],\ninput[type=\"email\"],\ninput[type=\"tel\"],\ninput[type=\"date\"],\ninput[type=\"number\"],\nselect,\ntextarea {\n  width: 100%;\n  padding: 0.6rem;\n  border: 1px solid #bbbbbb;\n  border-radius: 4px;\n  font: inherit;\n}\n\ninput:focus,\nselect:focus,\ntextarea:focus {\n  outline: 2px solid var(--primary);\n  border-color: var(--primary);\n}\n\n.choice-group {\n  border: none;\n  padding: 0;\n  margin: 1rem 0 0;\n}\n\n.choice-group legend {\n  color: var(--text);\n  padding: 0;\n}\n\n.choice-group label {\n  display: inline-block;\n  font-weight: normal;\n  margin-right: 1.2rem;\n}\n\n.agree {\n  font-weight: normal;\n}\n\n.required {\n  color: #dc2626;\n}\n\n.form-buttons {\n  display: flex;\n  gap: 1rem;\n  margin-top: 1.2rem;\n}\n\n.form-message {\n  background-color: #e3f7ec;\n  border-left: 6px solid var(--accent);\n  padding: 1rem;\n  border-radius: var(--radius);\n}\n\n/* ---------- STEP 27 | 11. Responsive design (small screens) ---------- */\n@media (max-width: 700px) {\n  .menu-toggle {\n    display: block;            /* show the Menu button */\n  }\n\n  .main-nav {\n    width: 100%;\n  }\n\n  .nav-links {\n    display: none;             /* hide the links until the button is clicked */\n    flex-direction: column;\n    gap: 0.5rem;\n    padding-top: 1rem;\n  }\n\n  .nav-links.open {\n    display: flex;             /* JavaScript adds the class \"open\" */\n  }\n\n  .hero {\n    padding: 4rem 1rem;\n  }\n\n  .hero h1 {\n    font-size: 2rem;\n  }\n}", "classes-html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"StageFitness weekly class timetable, class descriptions and booking steps at Moi University Main Campus.\">\n  <title>StageFitness | Classes &amp; Timetable<\/title>\n\n  <!-- STEP 16 | EXTERNAL CSS: link the shared stylesheet css/style.css (Part D) -->\n  <link rel=\"stylesheet\" href=\"css/style.css\">\n<\/head>\n<body>\n  <!-- ============================================================\n     STEP 16 | SHARED HEADER & NAV (active link moved to Classes)\n     ============================================================ -->\n  <header class=\"site-header\">\n    <div class=\"container header-inner\">\n      <a href=\"index.html\" class=\"logo\">Stage<span>Fitness<\/span><\/a>\n\n      <button type=\"button\" id=\"menu-toggle\" class=\"menu-toggle\" aria-expanded=\"false\">&#9776; Menu<\/button>\n\n      <nav class=\"main-nav\" aria-label=\"Main navigation\">\n        <ul id=\"nav-links\" class=\"nav-links\">\n          <li><a href=\"index.html\">Home<\/a><\/li>\n          <li><a href=\"classes.html\" class=\"active\" aria-current=\"page\">Classes<\/a><\/li>\n          <li><a href=\"membership.html\">Membership<\/a><\/li>\n          <li><a href=\"bmi.html\">BMI Calculator<\/a><\/li>\n        <\/ul>\n      <\/nav>\n    <\/div>\n  <\/header>\n\n  <!-- ============================================================\n     STEP 17 | MAIN CONTENT: PAGE BANNER + WEEKLY TIMETABLE (Part D)\n     ============================================================ -->\n  <main>\n\n    <section class=\"page-banner\">\n      <div class=\"container\">\n        <h1>Classes &amp; Timetable<\/h1>\n        <p>All group classes are FREE for registered members.<\/p>\n      <\/div>\n    <\/section>\n\n    <!-- STEP 17 (cont.) | Timetable: caption, thead, tbody, tfoot, colspan=\"5\" & rowspan=\"2\" -->\n    <section class=\"container section\">\n      <h2>Weekly timetable<\/h2>\n      <div class=\"table-wrap\">\n        <table class=\"timetable\">\n          <caption>StageFitness weekly class timetable - Semester 1<\/caption>\n          <thead>\n            <tr>\n              <th scope=\"col\">Time<\/th>\n              <th scope=\"col\">Mon<\/th>\n              <th scope=\"col\">Tue<\/th>\n              <th scope=\"col\">Wed<\/th>\n              <th scope=\"col\">Thu<\/th>\n              <th scope=\"col\">Fri<\/th>\n              <th scope=\"col\">Sat<\/th>\n            <\/tr>\n          <\/thead>\n          <tbody>\n            <tr>\n              <th scope=\"row\">6:00 - 7:00 AM<\/th>\n              <td>HIIT<\/td>\n              <td>Spinning<\/td>\n              <td>HIIT<\/td>\n              <td>Spinning<\/td>\n              <td>HIIT<\/td>\n              <td>Campus Fun Run<\/td>\n            <\/tr>\n            <tr>\n              <th scope=\"row\">12:30 - 1:30 PM<\/th>\n              <td colspan=\"5\">Lunch-hour Express Circuit (30 minutes, every weekday)<\/td>\n              <td>Yoga &amp; Stretch<\/td>\n            <\/tr>\n            <tr>\n              <th scope=\"row\">5:00 - 6:00 PM<\/th>\n              <td>Zumba<\/td>\n              <td>Strength Basics<\/td>\n              <td rowspan=\"2\">Strength Clinic<br>(2 hours)<\/td>\n              <td>Zumba<\/td>\n              <td>Aerobics<\/td>\n              <td>Open Gym<\/td>\n            <\/tr>\n            <tr>\n              <th scope=\"row\">6:00 - 7:00 PM<\/th>\n              <td>Yoga<\/td>\n              <td>Boxing Fitness<\/td>\n              <td>Yoga<\/td>\n              <td>Boxing Fitness<\/td>\n              <td>Closed<\/td>\n            <\/tr>\n          <\/tbody>\n          <tfoot>\n            <tr>\n              <td colspan=\"7\">Bring a towel and a water bottle. Please arrive 5 minutes early.<\/td>\n            <\/tr>\n          <\/tfoot>\n        <\/table>\n      <\/div>\n    <\/section>\n\n    <!-- STEP 19 | Lists: description (<dl>), ordered (<ol>) & nested (<ul>) + figure (Part D) -->\n    <section class=\"container section two-col\">\n      <div>\n        <h2>Class descriptions<\/h2>\n        <dl class=\"class-list\">\n          <dt>HIIT<\/dt>\n          <dd>Short bursts of intense exercise with short rests. Builds fitness quickly.<\/dd>\n          <dt>Spinning<\/dt>\n          <dd>Indoor cycling to music on stationary bikes. Great for legs and stamina.<\/dd>\n          <dt>Zumba &amp; Aerobics<\/dt>\n          <dd>Dance workouts to Afro-pop and Latin beats. No dance experience needed!<\/dd>\n          <dt>Strength Basics &amp; Strength Clinic<\/dt>\n          <dd>Learn safe technique for squats, deadlifts and bench press with a trainer.<\/dd>\n          <dt>Yoga &amp; Stretch<\/dt>\n          <dd>Improves flexibility, balance and helps reduce exam stress.<\/dd>\n          <dt>Boxing Fitness<\/dt>\n          <dd>Pad work and bag drills for fitness. No sparring.<\/dd>\n        <\/dl>\n      <\/div>\n\n      <div>\n        <h2>How to book a class<\/h2>\n        <ol>\n          <li>Register on the <a href=\"membership.html\">Membership<\/a> page.<\/li>\n          <li>Activate your membership at the front desk with your student or staff ID.<\/li>\n          <li>Write your name on the class sign-up sheet at least <strong>1 hour<\/strong> before the class.<\/li>\n          <li>Arrive 5 minutes early to warm up.<\/li>\n        <\/ol>\n\n        <h3>What to bring<\/h3>\n        <ul>\n          <li>Clothing\n            <ul>\n              <li>Comfortable T-shirt and shorts or a tracksuit<\/li>\n              <li>Clean training shoes<\/li>\n            <\/ul>\n          <\/li>\n          <li>Essentials\n            <ul>\n              <li>Towel<\/li>\n              <li>Water bottle<\/li>\n              <li>Padlock for your locker<\/li>\n            <\/ul>\n          <\/li>\n        <\/ul>\n\n        <figure>\n          <img src=\"images/core.jpg\" alt=\"Woman doing sit-ups on a mat beside a large window\">\n          <figcaption>Core and stretch session<\/figcaption>\n        <\/figure>\n      <\/div>\n    <\/section>\n\n  <\/main>\n\n  <!-- ============================================================\n     STEP 16 | SHARED FOOTER (Back to top button added in Step 30)\n     ============================================================ -->\n  <footer class=\"site-footer\">\n    <div class=\"container footer-inner\">\n      <div>\n        <h3>StageFitness<\/h3>\n        <address>\n          Next to the Students' Centre<br>\n          Moi University Main Campus, Kesses<br>\n          Phone: <a href=\"tel:+254700000000\">0700 000 000<\/a><br>\n          Email: <a href=\"mailto:stagefitnessmoi@gmail.com\">stagefitnessmoi@gmail.com<\/a>\n        <\/address>\n      <\/div>\n      <div>\n        <!-- STEP 30 | INLINE JAVASCRIPT: smooth Back to top button (Part F) -->\n        <button type=\"button\" class=\"top-btn\" onclick=\"window.scrollTo({ top: 0, behavior: 'smooth' });\">Back to top &uarr;<\/button>\n      <\/div>\n    <\/div>\n    <p class=\"copyright\">&copy; <span id=\"year\">2026<\/span> StageFitness, Moi University.<\/p>\n  <\/footer>\n\n  <!-- STEP 26 | EXTERNAL JAVASCRIPT: load js/main.js at the end of <body> (Part F) -->\n  <script src=\"js/main.js\"><\/script>\n<\/body>\n<\/html>", "membership-html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"StageFitness membership fees, FAQs and online registration form for Moi University students, staff and community.\">\n  <title>StageFitness | Membership<\/title>\n\n  <!-- STEP 20 | EXTERNAL CSS: link the shared stylesheet css/style.css (Part E) -->\n  <link rel=\"stylesheet\" href=\"css/style.css\">\n<\/head>\n<body>\n  <!-- ============================================================\n     STEP 20 | SHARED HEADER & NAV (active link moved to Membership)\n     ============================================================ -->\n  <header class=\"site-header\">\n    <div class=\"container header-inner\">\n      <a href=\"index.html\" class=\"logo\">Stage<span>Fitness<\/span><\/a>\n\n      <button type=\"button\" id=\"menu-toggle\" class=\"menu-toggle\" aria-expanded=\"false\">&#9776; Menu<\/button>\n\n      <nav class=\"main-nav\" aria-label=\"Main navigation\">\n        <ul id=\"nav-links\" class=\"nav-links\">\n          <li><a href=\"index.html\">Home<\/a><\/li>\n          <li><a href=\"classes.html\">Classes<\/a><\/li>\n          <li><a href=\"membership.html\" class=\"active\" aria-current=\"page\">Membership<\/a><\/li>\n          <li><a href=\"bmi.html\">BMI Calculator<\/a><\/li>\n        <\/ul>\n      <\/nav>\n    <\/div>\n  <\/header>\n\n  <!-- ============================================================\n     STEP 20 | MAIN CONTENT: BANNER, FEES TABLE & BENEFITS (Part E)\n     ============================================================ -->\n  <main>\n\n    <section class=\"page-banner\">\n      <div class=\"container\">\n        <h1>Membership<\/h1>\n        <p>Affordable plans for students, staff and the community.<\/p>\n      <\/div>\n    <\/section>\n\n    <!-- STEP 20 (cont.) | Fees table (INLINE CSS on \"Best value\" cell) + tick-list + figure -->\n    <section class=\"container section two-col\">\n      <div>\n        <h2>Membership fees<\/h2>\n        <div class=\"table-wrap\">\n          <table>\n            <caption>Membership fees in Kenya Shillings (KSh)<\/caption>\n            <thead>\n              <tr>\n                <th scope=\"col\">Category<\/th>\n                <th scope=\"col\">Daily<\/th>\n                <th scope=\"col\">Monthly<\/th>\n                <th scope=\"col\">Semester<\/th>\n              <\/tr>\n            <\/thead>\n            <tbody>\n              <tr>\n                <th scope=\"row\">Student<\/th>\n                <td>100<\/td>\n                <td>1,000<\/td>\n                <!-- STEP 20 | INLINE CSS: highlight the best-value cell -->\n                <td style=\"background-color: #ffe2d3; font-weight: bold;\">3,500 &#9733; Best value<\/td>\n              <\/tr>\n              <tr>\n                <th scope=\"row\">Staff<\/th>\n                <td>200<\/td>\n                <td>2,000<\/td>\n                <td>7,000<\/td>\n              <\/tr>\n              <tr>\n                <th scope=\"row\">Community<\/th>\n                <td>300<\/td>\n                <td>3,000<\/td>\n                <td>10,000<\/td>\n              <\/tr>\n            <\/tbody>\n          <\/table>\n        <\/div>\n\n        <h3>Every membership includes<\/h3>\n        <ul class=\"tick-list\">\n          <li>Full access to the gym floor<\/li>\n          <li>All group classes<\/li>\n          <li>A free fitness assessment with a trainer<\/li>\n          <li>Locker and shower access<\/li>\n        <\/ul>\n      <\/div>\n\n      <figure>\n        <img src=\"images/weights.jpg\" alt=\"Man picking up a dumbbell from the weight rack\">\n        <figcaption>Free weights area<\/figcaption>\n      <\/figure>\n    <\/section>\n\n    <!-- STEP 21 | Frequently asked questions: <details> & <summary> (Part E) -->\n    <section class=\"container section\">\n      <h2>Frequently asked questions<\/h2>\n      <details>\n        <summary>Can I pay with M-Pesa?<\/summary>\n        <p>Yes. Pay at the front desk using our M-Pesa till number, or in cash.<\/p>\n      <\/details>\n      <details>\n        <summary>I have never been to a gym. Is that OK?<\/summary>\n        <p>Absolutely! Every new member gets a free induction session with a trainer.<\/p>\n      <\/details>\n      <details>\n        <summary>What happens during the long holidays?<\/summary>\n        <p>Semester memberships can be paused during the long vacation at no cost.<\/p>\n      <\/details>\n    <\/section>\n\n    <!-- ============================================================\n     STEPS 22-24 | MEMBERSHIP REGISTRATION FORM (Part E)\n     ============================================================ -->\n    <section class=\"container section\">\n      <h2 id=\"join\">Membership registration form<\/h2>\n      <p>Fields marked <span class=\"required\">*<\/span> are required.<\/p>\n\n      <form id=\"join-form\" action=\"#\" method=\"post\">\n\n        <!-- STEP 22 | Form part 1: personal details (text, email, tel + pattern, date) -->\n        <fieldset>\n          <legend>1. Personal details<\/legend>\n\n          <label for=\"fullname\">Full name <span class=\"required\">*<\/span><\/label>\n          <input type=\"text\" id=\"fullname\" name=\"fullname\" placeholder=\"e.g. Faith Chebet\" required>\n\n          <label for=\"regno\">Registration or staff number<\/label>\n          <input type=\"text\" id=\"regno\" name=\"regno\" placeholder=\"e.g. BSC/COM/0123/24\">\n\n          <label for=\"email\">Email address <span class=\"required\">*<\/span><\/label>\n          <input type=\"email\" id=\"email\" name=\"email\" placeholder=\"you@example.com\" required>\n\n          <label for=\"phone\">Phone number <span class=\"required\">*<\/span><\/label>\n          <input type=\"tel\" id=\"phone\" name=\"phone\" placeholder=\"07XXXXXXXX\"\n                 pattern=\"0[17][0-9]{8}\" title=\"10 digits starting with 07 or 01\" required>\n\n          <label for=\"dob\">Date of birth<\/label>\n          <input type=\"date\" id=\"dob\" name=\"dob\">\n        <\/fieldset>\n\n        <!-- STEP 23 | Form part 2: membership choice (select, radio group, checkboxes) -->\n        <fieldset>\n          <legend>2. Membership choice<\/legend>\n\n          <label for=\"category\">Category <span class=\"required\">*<\/span><\/label>\n          <select id=\"category\" name=\"category\" required>\n            <option value=\"\">-- Select one --<\/option>\n            <option value=\"Student\">Student<\/option>\n            <option value=\"Staff\">Staff<\/option>\n            <option value=\"Community\">Community<\/option>\n          <\/select>\n\n          <fieldset class=\"choice-group\">\n            <legend>Plan <span class=\"required\">*<\/span><\/legend>\n            <label><input type=\"radio\" name=\"plan\" value=\"Daily\" required> Daily<\/label>\n            <label><input type=\"radio\" name=\"plan\" value=\"Monthly\"> Monthly<\/label>\n            <label><input type=\"radio\" name=\"plan\" value=\"Semester\"> Semester<\/label>\n          <\/fieldset>\n\n          <label for=\"start\">Preferred start date<\/label>\n          <input type=\"date\" id=\"start\" name=\"start\">\n\n          <fieldset class=\"choice-group\">\n            <legend>Classes you are interested in<\/legend>\n            <label><input type=\"checkbox\" name=\"interests\" value=\"HIIT\"> HIIT<\/label>\n            <label><input type=\"checkbox\" name=\"interests\" value=\"Spinning\"> Spinning<\/label>\n            <label><input type=\"checkbox\" name=\"interests\" value=\"Zumba\"> Zumba<\/label>\n            <label><input type=\"checkbox\" name=\"interests\" value=\"Strength\"> Strength<\/label>\n            <label><input type=\"checkbox\" name=\"interests\" value=\"Yoga\"> Yoga<\/label>\n            <label><input type=\"checkbox\" name=\"interests\" value=\"Boxing\"> Boxing<\/label>\n          <\/fieldset>\n        <\/fieldset>\n\n        <!-- STEP 24 | Form part 3: health & goals, agreement, buttons & thank-you message -->\n        <fieldset>\n          <legend>3. Health and goals<\/legend>\n\n          <label for=\"days\">How many days a week do you plan to train?<\/label>\n          <input type=\"number\" id=\"days\" name=\"days\" min=\"1\" max=\"7\" value=\"3\">\n\n          <label for=\"level\">Current fitness level<\/label>\n          <select id=\"level\" name=\"level\">\n            <option value=\"Beginner\">Beginner<\/option>\n            <option value=\"Intermediate\">Intermediate<\/option>\n            <option value=\"Advanced\">Advanced<\/option>\n          <\/select>\n\n          <label for=\"health\">Any health conditions or injuries our trainers should know about?<\/label>\n          <textarea id=\"health\" name=\"health\" rows=\"4\" placeholder=\"e.g. asthma, knee injury\"><\/textarea>\n        <\/fieldset>\n\n        <label class=\"agree\">\n          <input type=\"checkbox\" name=\"agree\" required>\n          I agree to follow the StageFitness gym rules. <span class=\"required\">*<\/span>\n        <\/label>\n\n        <div class=\"form-buttons\">\n          <button type=\"submit\" class=\"btn\">Submit registration<\/button>\n          <button type=\"reset\" class=\"btn btn-secondary\">Clear form<\/button>\n        <\/div>\n      <\/form>\n\n      <!-- JavaScript shows the thank-you message here -->\n      <p id=\"form-message\" class=\"form-message\" hidden><\/p>\n    <\/section>\n\n  <\/main>\n\n  <!-- ============================================================\n     STEP 20 | SHARED FOOTER (Back to top button added in Step 30)\n     ============================================================ -->\n  <footer class=\"site-footer\">\n    <div class=\"container footer-inner\">\n      <div>\n        <h3>StageFitness<\/h3>\n        <address>\n          Next to the Students' Centre<br>\n          Moi University Main Campus, Kesses<br>\n          Phone: <a href=\"tel:+254700000000\">0700 000 000<\/a><br>\n          Email: <a href=\"mailto:stagefitnessmoi@gmail.com\">stagefitnessmoi@gmail.com<\/a>\n        <\/address>\n      <\/div>\n      <div>\n        <!-- STEP 30 | INLINE JAVASCRIPT: smooth Back to top button (Part F) -->\n        <button type=\"button\" class=\"top-btn\" onclick=\"window.scrollTo({ top: 0, behavior: 'smooth' });\">Back to top &uarr;<\/button>\n      <\/div>\n    <\/div>\n    <p class=\"copyright\">&copy; <span id=\"year\">2026<\/span> StageFitness, Moi University.<\/p>\n  <\/footer>\n\n  <!-- STEP 26 | EXTERNAL JAVASCRIPT: load js/main.js at the end of <body> (Part F) -->\n  <script src=\"js/main.js\"><\/script>\n<\/body>\n<\/html>", "js-main-js": "// ==========================================================================\n// StageFitness Gym Website - EXTERNAL JAVASCRIPT (js/main.js)\n// CSC 114 | Josephine Wanjiru - COM/B/10267/26\n// Loaded at the end of <body> on all four pages (Step 26).\n// Each block checks that its element exists first so one file serves all pages.\n// ==========================================================================\n\n// ---------- STEP 26 | 1. Put the current year in the footer (all pages) ----------\nconst yearSpan = document.getElementById(\"year\");\n\nif (yearSpan) {\n  yearSpan.textContent = new Date().getFullYear();\n}\n\n// ---------- STEP 27 | 2. Mobile menu: show/hide the links (all pages) ----------\nconst menuButton = document.getElementById(\"menu-toggle\");\nconst navLinks = document.getElementById(\"nav-links\");\n\nif (menuButton && navLinks) {\n  menuButton.addEventListener(\"click\", function () {\n    navLinks.classList.toggle(\"open\");\n    const isOpen = navLinks.classList.contains(\"open\");\n    menuButton.setAttribute(\"aria-expanded\", isOpen);\n  });\n}\n\n// ---------- STEP 28 | 3. Greeting that depends on the time of day (Home page only) ----------\nconst greeting = document.getElementById(\"greeting\");\n\nif (greeting) {\n  const hour = new Date().getHours();   // 0 to 23\n  let message;\n\n  if (hour < 12) {\n    message = \"Good morning\";\n  } else if (hour < 17) {\n    message = \"Good afternoon\";\n  } else {\n    message = \"Good evening\";\n  }\n\n  greeting.textContent = message + \", Comrade! Ready to train?\";\n}\n\n// ---------- STEP 29 | 4. Membership form: show a thank-you message (Membership page only) ----------\nconst joinForm = document.getElementById(\"join-form\");\n\nif (joinForm) {\n  joinForm.addEventListener(\"submit\", function (event) {\n    // The browser has already checked the \"required\", \"type\" and \"pattern\" rules.\n    event.preventDefault();   // stop the page from reloading (we have no server yet)\n\n    const name = document.getElementById(\"fullname\").value;\n    const plan = joinForm.querySelector('input[name=\"plan\"]:checked').value;\n    const formMessage = document.getElementById(\"form-message\");\n\n    formMessage.textContent = \"Thank you, \" + name + \"! Your \" + plan +\n      \" membership request has been received. Visit the front desk with your ID to activate it.\";\n    formMessage.hidden = false;   // make the message visible\n\n    joinForm.reset();             // empty the form\n  });\n}", "bmi-html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"Calculate your Body Mass Index (BMI) with the StageFitness BMI calculator at Moi University Main Campus.\">\n  <title>StageFitness | BMI Calculator<\/title>\n\n  <!-- STEP 31 | EXTERNAL CSS: shared site styles from css/style.css (Part G) -->\n  <link rel=\"stylesheet\" href=\"css/style.css\">\n\n  <!-- STEP 32 | INTERNAL CSS: styles that ONLY this BMI page needs (comes after <link>) -->\n  <style>\n    .bmi-layout {\n      display: flex;\n      flex-wrap: wrap;\n      gap: 2rem;\n      align-items: flex-start;\n    }\n\n    .bmi-card {\n      flex: 1 1 320px;\n      background-color: white;\n      padding: 1.5rem;\n      border-radius: var(--radius);\n      border-top: 6px solid var(--primary);\n      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);\n    }\n\n    .bmi-info {\n      flex: 1 1 320px;\n    }\n\n    .formula {\n      font-size: 1.2rem;\n      font-weight: bold;\n      text-align: center;\n      background-color: white;\n      padding: 0.8rem;\n      border-radius: var(--radius);\n    }\n\n    /* The result box changes colour depending on the category */\n    .result {\n      margin-top: 1.2rem;\n      padding: 1rem;\n      border-radius: var(--radius);\n      font-size: 1.15rem;\n      background-color: var(--light);\n    }\n    .result.under  { background-color: #dbeafe; color: #1e3a8a; }\n    .result.normal { background-color: #dcfce7; color: #14532d; }\n    .result.over   { background-color: #fef3c7; color: #78350f; }\n    .result.obese  { background-color: #fee2e2; color: #7f1d1d; }\n    .result.error  { background-color: #fee2e2; color: #7f1d1d; }\n\n    /* JavaScript adds the class \"highlight\" to the matching table row */\n    .bmi-table tr.highlight td {\n      background-color: var(--primary);\n      color: white;\n      font-weight: bold;\n    }\n  <\/style>\n<\/head>\n<body>\n  <!-- ============================================================\n     STEP 31 | SHARED HEADER & NAV (active link moved to BMI Calculator)\n     ============================================================ -->\n  <header class=\"site-header\">\n    <div class=\"container header-inner\">\n      <a href=\"index.html\" class=\"logo\">Stage<span>Fitness<\/span><\/a>\n\n      <button type=\"button\" id=\"menu-toggle\" class=\"menu-toggle\" aria-expanded=\"false\">&#9776; Menu<\/button>\n\n      <nav class=\"main-nav\" aria-label=\"Main navigation\">\n        <ul id=\"nav-links\" class=\"nav-links\">\n          <li><a href=\"index.html\">Home<\/a><\/li>\n          <li><a href=\"classes.html\">Classes<\/a><\/li>\n          <li><a href=\"membership.html\">Membership<\/a><\/li>\n          <li><a href=\"bmi.html\" class=\"active\" aria-current=\"page\">BMI Calculator<\/a><\/li>\n        <\/ul>\n      <\/nav>\n    <\/div>\n  <\/header>\n\n  <!-- ============================================================\n     STEP 31 | MAIN CONTENT: CALCULATOR FORM + WHO BMI TABLE (Part G)\n     ============================================================ -->\n  <main>\n\n    <section class=\"page-banner\">\n      <div class=\"container\">\n        <h1>BMI Calculator<\/h1>\n        <p>Find out your Body Mass Index in seconds.<\/p>\n      <\/div>\n    <\/section>\n\n    <section class=\"container section bmi-layout\">\n\n      <!-- The calculator -->\n      <div class=\"bmi-card\">\n        <h2>Calculate your BMI<\/h2>\n        <form id=\"bmi-form\">\n          <label for=\"weight\">Weight (kg)<\/label>\n          <input type=\"number\" id=\"weight\" name=\"weight\" min=\"20\" max=\"300\" step=\"0.1\" placeholder=\"e.g. 65\" required>\n\n          <label for=\"height\">Height (cm)<\/label>\n          <input type=\"number\" id=\"height\" name=\"height\" min=\"100\" max=\"250\" step=\"0.1\" placeholder=\"e.g. 170\" required>\n\n          <div class=\"form-buttons\">\n            <button type=\"submit\" class=\"btn\">Calculate BMI<\/button>\n            <!-- STEP 31 | INLINE JAVASCRIPT: onclick calls clearResult() defined below -->\n            <button type=\"reset\" class=\"btn btn-secondary\" onclick=\"clearResult()\">Clear<\/button>\n          <\/div>\n        <\/form>\n\n        <p id=\"bmi-result\" class=\"result\" aria-live=\"polite\">Your result will appear here.<\/p>\n      <\/div>\n\n      <!-- Explanation and category table -->\n      <div class=\"bmi-info\">\n        <h2>What is BMI?<\/h2>\n        <p>Body Mass Index (BMI) compares your weight with your height. It is a quick way to check\n           whether your weight is in a healthy range for your height.<\/p>\n        <p class=\"formula\">BMI = weight (kg) &divide; height (m)<sup>2<\/sup><\/p>\n\n        <table class=\"bmi-table\">\n          <caption>BMI categories for adults (World Health Organization)<\/caption>\n          <thead>\n            <tr>\n              <th scope=\"col\">BMI range<\/th>\n              <th scope=\"col\">Category<\/th>\n            <\/tr>\n          <\/thead>\n          <tbody>\n            <tr id=\"row-under\">\n              <td>Below 18.5<\/td>\n              <td>Underweight<\/td>\n            <\/tr>\n            <tr id=\"row-normal\">\n              <td>18.5 - 24.9<\/td>\n              <td>Healthy weight<\/td>\n            <\/tr>\n            <tr id=\"row-over\">\n              <td>25.0 - 29.9<\/td>\n              <td>Overweight<\/td>\n            <\/tr>\n            <tr id=\"row-obese\">\n              <td>30.0 and above<\/td>\n              <td>Obese<\/td>\n            <\/tr>\n          <\/tbody>\n        <\/table>\n\n        <p><strong>Note:<\/strong> BMI is a quick screening tool, not a diagnosis. It cannot tell muscle\n           from fat, so a muscular athlete may score as \"overweight\". For personal advice, talk to a\n           StageFitness trainer or the University Health Centre.<\/p>\n      <\/div>\n    <\/section>\n\n  <\/main>\n\n  <!-- ============================================================\n     STEP 31 | SHARED FOOTER (with Step 30 Back to top button)\n     ============================================================ -->\n  <footer class=\"site-footer\">\n    <div class=\"container footer-inner\">\n      <div>\n        <h3>StageFitness<\/h3>\n        <address>\n          Next to the Students' Centre<br>\n          Moi University Main Campus, Kesses<br>\n          Phone: <a href=\"tel:+254700000000\">0700 000 000<\/a><br>\n          Email: <a href=\"mailto:stagefitnessmoi@gmail.com\">stagefitnessmoi@gmail.com<\/a>\n        <\/address>\n      <\/div>\n      <div>\n        <!-- STEP 30 | INLINE JAVASCRIPT: smooth Back to top button (Part F) -->\n        <button type=\"button\" class=\"top-btn\" onclick=\"window.scrollTo({ top: 0, behavior: 'smooth' });\">Back to top &uarr;<\/button>\n      <\/div>\n    <\/div>\n    <p class=\"copyright\">&copy; <span id=\"year\">2026<\/span> StageFitness, Moi University.<\/p>\n  <\/footer>\n\n  <!-- STEP 31 | EXTERNAL JAVASCRIPT: shared js/main.js -->\n  <script src=\"js/main.js\"><\/script>\n\n  <!-- ============================================================\n     STEP 33 | INTERNAL JAVASCRIPT: BMI calculator logic (Parts 1-3)\n     ============================================================ -->\n  <script>\n    // --- Step 33, Part 1 of 3: listen for the form submit event (button click OR Enter) ---\n    // Run calculateBMI() when the form is submitted\n    const bmiForm = document.getElementById(\"bmi-form\");\n\n    bmiForm.addEventListener(\"submit\", function (event) {\n      event.preventDefault();   // stop the browser from reloading the page\n      calculateBMI();\n    });\n\n    // --- Step 33, Part 2 of 3: read input, validate, calculate, classify & display ---\n    function calculateBMI() {\n      // 1. Read the values the user typed (input values are always text)\n      const weight = parseFloat(document.getElementById(\"weight\").value);\n      const heightCm = parseFloat(document.getElementById(\"height\").value);\n      const result = document.getElementById(\"bmi-result\");\n\n      // 2. Check the input is sensible\n      if (isNaN(weight) || isNaN(heightCm) || weight <= 0 || heightCm <= 0) {\n        result.textContent = \"Please enter a valid weight and height.\";\n        result.className = \"result error\";\n        return;   // stop here\n      }\n\n      // 3. Calculate: change cm to metres, then divide weight by height squared\n      const heightM = heightCm / 100;\n      const bmi = weight / (heightM * heightM);\n      const bmiRounded = Math.round(bmi * 10) / 10;   // one decimal place\n\n      // 4. Decide the category\n      let category;\n      let level;\n      if (bmiRounded < 18.5) {\n        category = \"Underweight\";\n        level = \"under\";\n      } else if (bmiRounded < 25) {\n        category = \"Healthy weight\";\n        level = \"normal\";\n      } else if (bmiRounded < 30) {\n        category = \"Overweight\";\n        level = \"over\";\n      } else {\n        category = \"Obese\";\n        level = \"obese\";\n      }\n\n      // 5. Show the result and highlight the matching table row\n      result.innerHTML = \"Your BMI is <strong>\" + bmiRounded.toFixed(1) + \"<\/strong> - \" + category + \".\";\n      result.className = \"result \" + level;\n\n      removeHighlights();\n      document.getElementById(\"row-\" + level).classList.add(\"highlight\");\n    }\n\n    // --- Step 33, Part 3 of 3: helper functions (removeHighlights & clearResult) ---\n    // Remove the \"highlight\" class from every row in the BMI table\n    function removeHighlights() {\n      const rows = document.querySelectorAll(\".bmi-table tbody tr\");\n      rows.forEach(function (row) {\n        row.classList.remove(\"highlight\");\n      });\n    }\n\n    // Called by the inline onclick on the Clear button\n    function clearResult() {\n      const result = document.getElementById(\"bmi-result\");\n      result.textContent = \"Your result will appear here.\";\n      result.className = \"result\";\n      removeHighlights();\n    }\n  <\/script>\n<\/body>\n<\/html>", "answers-txt": "CSC 114 | INTRODUCTION TO WEB DEVELOPMENT\nStageFitness Lab - Review Questions (answers.txt)\nStudent name: Josephine Wanjiru\nReg. No.: COM/B/10267/26\n\n------------------------------------------------------------------------\n1. Name the three ways of adding CSS to a page. Give one advantage and\n   one disadvantage of each.\n------------------------------------------------------------------------\na) External CSS (a separate .css file linked with <link rel=\"stylesheet\"\n   href=\"css/style.css\">, used in css/style.css):\n   - Advantage: One file styles every page of the site, so a single edit\n     updates the whole website, and the browser caches the file after the\n     first page load.\n   - Disadvantage: Requires an extra HTTP request to fetch the separate\n     file (and a broken path affects all pages at once).\n\nb) Internal CSS (a <style> block inside the page's <head>, used in\n   bmi.html):\n   - Advantage: Keeps page-specific rules (such as the BMI result colours)\n     inside the single page that needs them, with no extra file request.\n   - Disadvantage: Cannot be reused or cached across other pages; you\n     would have to copy the rules into every page that needs them.\n\nc) Inline CSS (a style=\"...\" attribute on a single element, used on the\n   offer banner and the \"Best value\" table cell):\n   - Advantage: Quick way to apply a one-off style to a single element\n     with the highest specificity.\n   - Disadvantage: Mixes presentation with HTML content and cannot be\n     reused, making site-wide maintenance tedious and error-prone.\n\n------------------------------------------------------------------------\n2. The offer banner on the Home page has an inline background colour,\n   and a rule in style.css also sets its background colour. Which one\n   wins, and why?\n------------------------------------------------------------------------\nThe inline style (style=\"background-color: #fff3cd; ...\") wins, so the\nbanner stays pale yellow even when main > p { background-color: lightblue; }\nis added to style.css. Inline styles have higher priority (specificity\n1,0,0,0) than any selector in an external stylesheet (id, class or element\nselectors). Only an !important declaration in the stylesheet could override\na normal inline style.\n\n------------------------------------------------------------------------\n3. Why do we write ../images/hero.jpg in style.css but images/hero.jpg\n   in index.html?\n------------------------------------------------------------------------\nRelative paths are resolved from the location of the file that contains\nthem.\n- In index.html (in the project root folder), images/hero.jpg goes straight\n  into the images/ subfolder next to index.html.\n- In css/style.css, URLs are relative to the CSS file, which is inside the\n  css/ folder. We must first write .. to go up one folder back to the\n  project root, then into images/hero.jpg.\n\n------------------------------------------------------------------------\n4. What is the difference between <section>, <article> and <aside>?\n   Give an example of each from the StageFitness site.\n------------------------------------------------------------------------\n- <section>: Groups related content around a theme, normally with its own\n  heading. Example: the \"Popular classes\" section on index.html.\n- <article>: A self-contained piece of content that makes complete sense\n  on its own, even if moved elsewhere. Example: each class card (<article\n  class=\"card\"> for HIIT, Group Fitness and Strength Training) and the\n  \"What our members say\" testimonials article.\n- <aside>: Holds supplementary content that is related to, but separate\n  from, the main flow around it (like a sidebar or callout box). Example:\n  the \"Opening hours\" box (<aside class=\"info-box\">) beside the\n  testimonials.\n\n------------------------------------------------------------------------\n5. In the timetable, why does the 6:00 PM row have only five <td> cells\n   when the 6:00 AM row has six?\n------------------------------------------------------------------------\nIn the 5:00 - 6:00 PM row, Wednesday's \"Strength Clinic (2 hours)\" cell\nhas rowspan=\"2\", so that single cell stretches down to occupy Wednesday in\nthe 6:00 - 7:00 PM row as well. Because Wednesday is already filled by the\nspanned cell above, the 6:00 PM row only needs 5 <td> cells (Mon, Tue, Thu,\nFri, Sat) plus its 1 <th> time cell: 1 + 5 + 1 spanned cell = 7 columns.\n\n------------------------------------------------------------------------\n6. What is the difference between an id and a class? Which one did we\n   use for menu-toggle, and why?\n------------------------------------------------------------------------\n- An id must be unique within a page (only one element may have that id).\n  It is selected with #id in CSS and document.getElementById() in JS.\n- A class can be shared by any number of elements on the same or different\n  pages. It is selected with .class in CSS.\n\nFor the menu button we used BOTH: id=\"menu-toggle\" class=\"menu-toggle\".\n- We used the id=\"menu-toggle\" so JavaScript can uniquely find that single\n  button with document.getElementById(\"menu-toggle\") and attach its click\n  listener (there is only one menu button per page).\n- We also gave it class=\"menu-toggle\" so CSS can style its appearance.\n\n------------------------------------------------------------------------\n7. Why must the for attribute of a <label> match the id of its input?\n   Name two benefits.\n------------------------------------------------------------------------\nThe matching for and id programmatically associate the label with its form\ncontrol.\n1. Accessibility: screen readers read the label text aloud when the user\n   focuses on the input, so blind users know what to enter.\n2. Usability: clicking or tapping the label moves the cursor into the text\n   box (or toggles the checkbox/radio button), giving a larger click/tap\n   target, especially helpful on phones.\n\n------------------------------------------------------------------------\n8. All three radio buttons in the form have name=\"plan\". What would\n   happen if each had a different name?\n------------------------------------------------------------------------\nRadio buttons are grouped by sharing the same name attribute. If each had\na different name, the browser would treat them as three independent radio\nbuttons: the user could select Daily, Monthly AND Semester all at the same\ntime instead of being forced to pick only one. In addition, required would\napply to each one separately, and our JavaScript selector\ninput[name=\"plan\"]:checked would return null whenever a differently named\noption was chosen, causing an error.\n\n------------------------------------------------------------------------\n9. Why do we load main.js at the end of the <body> and not in the <head>?\n   What attribute would let us load it in the head safely?\n------------------------------------------------------------------------\nThe browser parses HTML from top to bottom and runs a normal <script>\nimmediately when it reaches it. Placing main.js at the end of <body>\nensures all the HTML elements above already exist in the DOM before the\nscript calls getElementById(), and it avoids blocking the visible page\nfrom rendering. In the <head>, a normal script would run before #year or\n#menu-toggle existed, so getElementById would return null.\nThe defer attribute (<script src=\"js/main.js\" defer><\/script>) lets us\nplace it in the <head> safely: the file downloads in parallel with HTML\nparsing and only executes after the whole document has been parsed.\n\n------------------------------------------------------------------------\n10. Why does main.js check if (greeting) before changing the greeting?\n------------------------------------------------------------------------\nmain.js is loaded on all four pages, but <p id=\"greeting\"> only exists on\nthe Home page (index.html). On Classes, Membership and BMI,\ndocument.getElementById(\"greeting\") returns null. Without the if (greeting)\ncheck, trying to set greeting.textContent on null would throw a TypeError\n(\"Cannot set properties of null\") in the console. The check safely skips\nthat code on pages that do not have the element.\n\n------------------------------------------------------------------------\n11. In calculateBMI(), why do we need parseFloat()? What is NaN?\n------------------------------------------------------------------------\n- The .value of an HTML input is always a string, even for type=\"number\"\n  (e.g. \"65.5\"). parseFloat() converts that text into a decimal\n  (floating-point) number so we can perform accurate mathematical division\n  for the BMI formula.\n- NaN stands for \"Not-a-Number\". It is the special numeric value returned\n  when text cannot be converted into a valid number (for example an empty\n  string or letters). We check isNaN(weight) || isNaN(heightCm) so we can\n  show an error message instead of displaying \"Your BMI is NaN\".\n\n------------------------------------------------------------------------\n12. What does event.preventDefault() do in the form and BMI scripts?\n    What happens if you remove it?\n------------------------------------------------------------------------\nevent.preventDefault() cancels the browser's built-in default behaviour\nfor the form's submit event, which is to send the form data to the action\nURL and load/reload the page. If we removed it, clicking Submit/Calculate\n(or pressing Enter) would immediately reload the page, clearing the DOM\nand wiping out our JavaScript-generated thank-you message and BMI result/\nrow highlight before the user could read them (on bmi.html it would also\nappend the form values as a query string to the URL).\n\n------------------------------------------------------------------------\n13. Explain in your own words what navLinks.classList.toggle(\"open\")\n    does, and how the CSS uses the result.\n------------------------------------------------------------------------\nnavLinks.classList.toggle(\"open\") acts like a light switch on the class\nlist of the <ul id=\"nav-links\"> element: if the class \"open\" is missing,\nit adds it; if \"open\" is already there, it removes it. Each click on the\nMenu button therefore flips the menu between open and closed.\nCSS then decides what that state looks like on small screens (inside\n@media (max-width: 700px)):\n- .nav-links { display: none; } hides the menu by default.\n- .nav-links.open { display: flex; } matches the list only when it has BOTH\n  classes (nav-links and open). Because two class selectors have higher\n  specificity than one, the list becomes visible as a vertical flex column\n  whenever JavaScript adds \"open\", and hides again when it is removed.\nJavaScript manages the state, while CSS handles the presentation."};
+
+  function showTab(id, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if (btn) btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.opacity = '1';
+    setTimeout(() => { t.style.opacity = '0'; }, 2400);
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyCode(id) {
+    const text = rawCode[id];
+    const done = (ok) => {
+      if (ok) {
+        toast('Copied full code! Paste into VS Code (Ctrl+V), then Ctrl+S');
+      } else {
+        selectCode(id);
+        toast('Code selected — press Ctrl+C to copy');
+      }
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(() => done(true)).catch(() => done(fallbackCopy(text)));
+    } else {
+      done(fallbackCopy(text));
+    }
+  }
+
+  function selectCode(id) {
+    const pre = document.getElementById('code-' + id);
+    const range = document.createRange();
+    range.selectNodeContents(pre);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    pre.scrollTop = 0;
+    toast('Selected displayed code (with line numbers). Use "Copy Full Code" for clean paste without line numbers.');
+  }
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a65a8d340a0f7415',t:'MTc5NjU1MjM1OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a65a8d340a0f7415',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
