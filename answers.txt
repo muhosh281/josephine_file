@@ -1,0 +1,182 @@
+CSC 114 | INTRODUCTION TO WEB DEVELOPMENT
+StageFitness Lab - Review Questions (answers.txt)  Name: Josephine Wanjiru
+Reg. No.: COM/B/10267/26
+
+------------------------------------------------------------------------
+1. Name the three ways of adding CSS to a page. Give one advantage and
+   one disadvantage of each.
+------------------------------------------------------------------------
+a) External CSS (a separate .css file linked with <link rel="stylesheet"
+   href="css/style.css">, used in css/style.css):
+   - Advantage: One file styles every page of the site, so a single edit
+     updates the whole website, and the browser caches the file after the
+     first page load.
+   - Disadvantage: Requires an extra HTTP request to fetch the separate
+     file (and a broken path affects all pages at once).
+
+b) Internal CSS (a <style> block inside the page's <head>, used in
+   bmi.html):
+   - Advantage: Keeps page-specific rules (such as the BMI result colours)
+     inside the single page that needs them, with no extra file request.
+   - Disadvantage: Cannot be reused or cached across other pages; you
+     would have to copy the rules into every page that needs them.
+
+c) Inline CSS (a style="..." attribute on a single element, used on the
+   offer banner and the "Best value" table cell):
+   - Advantage: Quick way to apply a one-off style to a single element
+     with the highest specificity.
+   - Disadvantage: Mixes presentation with HTML content and cannot be
+     reused, making site-wide maintenance tedious and error-prone.
+
+------------------------------------------------------------------------
+2. The offer banner on the Home page has an inline background colour,
+   and a rule in style.css also sets its background colour. Which one
+   wins, and why?
+------------------------------------------------------------------------
+The inline style (style="background-color: #fff3cd; ...") wins, so the
+banner stays pale yellow even when main > p { background-color: lightblue; }
+is added to style.css. Inline styles have higher priority (specificity
+1,0,0,0) than any selector in an external stylesheet (id, class or element
+selectors). Only an !important declaration in the stylesheet could override
+a normal inline style.
+
+------------------------------------------------------------------------
+3. Why do we write ../images/hero.jpg in style.css but images/hero.jpg
+   in index.html?
+------------------------------------------------------------------------
+Relative paths are resolved from the location of the file that contains
+them.
+- In index.html (in the project root folder), images/hero.jpg goes straight
+  into the images/ subfolder next to index.html.
+- In css/style.css, URLs are relative to the CSS file, which is inside the
+  css/ folder. We must first write .. to go up one folder back to the
+  project root, then into images/hero.jpg.
+
+------------------------------------------------------------------------
+4. What is the difference between <section>, <article> and <aside>?
+   Give an example of each from the StageFitness site.
+------------------------------------------------------------------------
+- <section>: Groups related content around a theme, normally with its own
+  heading. Example: the "Popular classes" section on index.html.
+- <article>: A self-contained piece of content that makes complete sense
+  on its own, even if moved elsewhere. Example: each class card (<article
+  class="card"> for HIIT, Group Fitness and Strength Training) and the
+  "What our members say" testimonials article.
+- <aside>: Holds supplementary content that is related to, but separate
+  from, the main flow around it (like a sidebar or callout box). Example:
+  the "Opening hours" box (<aside class="info-box">) beside the
+  testimonials.
+
+------------------------------------------------------------------------
+5. In the timetable, why does the 6:00 PM row have only five <td> cells
+   when the 6:00 AM row has six?
+------------------------------------------------------------------------
+In the 5:00 - 6:00 PM row, Wednesday's "Strength Clinic (2 hours)" cell
+has rowspan="2", so that single cell stretches down to occupy Wednesday in
+the 6:00 - 7:00 PM row as well. Because Wednesday is already filled by the
+spanned cell above, the 6:00 PM row only needs 5 <td> cells (Mon, Tue, Thu,
+Fri, Sat) plus its 1 <th> time cell: 1 + 5 + 1 spanned cell = 7 columns.
+
+------------------------------------------------------------------------
+6. What is the difference between an id and a class? Which one did we
+   use for menu-toggle, and why?
+------------------------------------------------------------------------
+- An id must be unique within a page (only one element may have that id).
+  It is selected with #id in CSS and document.getElementById() in JS.
+- A class can be shared by any number of elements on the same or different
+  pages. It is selected with .class in CSS.
+
+For the menu button we used BOTH: id="menu-toggle" class="menu-toggle".
+- We used the id="menu-toggle" so JavaScript can uniquely find that single
+  button with document.getElementById("menu-toggle") and attach its click
+  listener (there is only one menu button per page).
+- We also gave it class="menu-toggle" so CSS can style its appearance.
+
+------------------------------------------------------------------------
+7. Why must the for attribute of a <label> match the id of its input?
+   Name two benefits.
+------------------------------------------------------------------------
+The matching for and id programmatically associate the label with its form
+control.
+1. Accessibility: screen readers read the label text aloud when the user
+   focuses on the input, so blind users know what to enter.
+2. Usability: clicking or tapping the label moves the cursor into the text
+   box (or toggles the checkbox/radio button), giving a larger click/tap
+   target, especially helpful on phones.
+
+------------------------------------------------------------------------
+8. All three radio buttons in the form have name="plan". What would
+   happen if each had a different name?
+------------------------------------------------------------------------
+Radio buttons are grouped by sharing the same name attribute. If each had
+a different name, the browser would treat them as three independent radio
+buttons: the user could select Daily, Monthly AND Semester all at the same
+time instead of being forced to pick only one. In addition, required would
+apply to each one separately, and our JavaScript selector
+input[name="plan"]:checked would return null whenever a differently named
+option was chosen, causing an error.
+
+------------------------------------------------------------------------
+9. Why do we load main.js at the end of the <body> and not in the <head>?
+   What attribute would let us load it in the head safely?
+------------------------------------------------------------------------
+The browser parses HTML from top to bottom and runs a normal <script>
+immediately when it reaches it. Placing main.js at the end of <body>
+ensures all the HTML elements above already exist in the DOM before the
+script calls getElementById(), and it avoids blocking the visible page
+from rendering. In the <head>, a normal script would run before #year or
+#menu-toggle existed, so getElementById would return null.
+The defer attribute (<script src="js/main.js" defer></script>) lets us
+place it in the <head> safely: the file downloads in parallel with HTML
+parsing and only executes after the whole document has been parsed.
+
+------------------------------------------------------------------------
+10. Why does main.js check if (greeting) before changing the greeting?
+------------------------------------------------------------------------
+main.js is loaded on all four pages, but <p id="greeting"> only exists on
+the Home page (index.html). On Classes, Membership and BMI,
+document.getElementById("greeting") returns null. Without the if (greeting)
+check, trying to set greeting.textContent on null would throw a TypeError
+("Cannot set properties of null") in the console. The check safely skips
+that code on pages that do not have the element.
+
+------------------------------------------------------------------------
+11. In calculateBMI(), why do we need parseFloat()? What is NaN?
+------------------------------------------------------------------------
+- The .value of an HTML input is always a string, even for type="number"
+  (e.g. "65.5"). parseFloat() converts that text into a decimal
+  (floating-point) number so we can perform accurate mathematical division
+  for the BMI formula.
+- NaN stands for "Not-a-Number". It is the special numeric value returned
+  when text cannot be converted into a valid number (for example an empty
+  string or letters). We check isNaN(weight) || isNaN(heightCm) so we can
+  show an error message instead of displaying "Your BMI is NaN".
+
+------------------------------------------------------------------------
+12. What does event.preventDefault() do in the form and BMI scripts?
+    What happens if you remove it?
+------------------------------------------------------------------------
+event.preventDefault() cancels the browser's built-in default behaviour
+for the form's submit event, which is to send the form data to the action
+URL and load/reload the page. If we removed it, clicking Submit/Calculate
+(or pressing Enter) would immediately reload the page, clearing the DOM
+and wiping out our JavaScript-generated thank-you message and BMI result/
+row highlight before the user could read them (on bmi.html it would also
+append the form values as a query string to the URL).
+
+------------------------------------------------------------------------
+13. Explain in your own words what navLinks.classList.toggle("open")
+    does, and how the CSS uses the result.
+------------------------------------------------------------------------
+navLinks.classList.toggle("open") acts like a light switch on the class
+list of the <ul id="nav-links"> element: if the class "open" is missing,
+it adds it; if "open" is already there, it removes it. Each click on the
+Menu button therefore flips the menu between open and closed.
+CSS then decides what that state looks like on small screens (inside
+@media (max-width: 700px)):
+- .nav-links { display: none; } hides the menu by default.
+- .nav-links.open { display: flex; } matches the list only when it has BOTH
+  classes (nav-links and open). Because two class selectors have higher
+  specificity than one, the list becomes visible as a vertical flex column
+  whenever JavaScript adds "open", and hides again when it is removed.
+JavaScript manages the state, while CSS handles the presentation.
